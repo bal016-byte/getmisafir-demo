@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F6F1E6">
+<meta name="robots" content="noindex">
+<title>Garson paneli · Lodos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+  :root{ --bg:#F6F1E6; --card:#FFFDF8; --tile:#EFE8D8; --line:#DDD4C2; --text:#23261C; --muted:#4A4E3E; --soft:#5F6352; --accent:#566828; --accent-ink:#F6F1E6; --warm:#A4521F; --teal:#2F6F6A; --ok:#3F7A3A; }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  button{font-family:inherit}
+  .wrap{max-width:640px;margin:0 auto;padding:14px 18px calc(40px + env(safe-area-inset-bottom))}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .brand{font-size:12px;font-weight:600;letter-spacing:.4px}
+  .brand b{font-weight:600;color:var(--accent)} .brand span{color:var(--soft)}
+  .chip{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;border:1px dashed var(--warm);font-size:11px;font-weight:600;color:var(--warm)}
+  .chip i{width:7px;height:7px;border-radius:50%;background:var(--ok)}
+  .kick{margin:22px 0 0;text-align:center;font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--accent)}
+  h1{margin:4px 0 0;text-align:center;font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:52px;line-height:1}
+  .sub{margin:10px 0 0;text-align:center;font-family:'DM Serif Display',Georgia,serif;font-style:italic;font-size:17px;color:var(--muted)}
+  .rule{height:1px;width:120px;margin:16px auto 0;background:var(--accent);opacity:.5}
+  .tools{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:18px 0 14px}
+  .tb{min-height:44px;display:inline-flex;align-items:center;gap:8px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--text);font:500 13px Inter,sans-serif;cursor:pointer}
+  .tb[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);font-weight:600}
+  .tb.warn{border-color:var(--warm);color:var(--warm);font-weight:600;animation:warn 1.2s ease-in-out infinite}
+  @keyframes warn{0%,100%{box-shadow:0 0 0 0 rgba(164,82,31,.35)}50%{box-shadow:0 0 0 6px rgba(164,82,31,0)}}
+  .tb.gold{background:var(--text);border-color:var(--text);color:var(--bg);font-weight:600}
+  .tabs{display:flex;justify-content:center;gap:22px;margin-bottom:6px;border-bottom:1px solid var(--line)}
+  .tabs button{min-height:46px;border:0;border-bottom:2px solid transparent;background:transparent;color:var(--muted);font:500 15px Inter,sans-serif;cursor:pointer;padding:0 2px}
+  .tabs button[aria-selected="true"]{color:var(--text);border-bottom-color:var(--text);font-weight:600}
+  .tabs .n{display:inline-block;min-width:22px;margin-left:6px;padding:0 6px;border-radius:999px;background:var(--tile);color:var(--muted);font-size:12px;line-height:20px;font-weight:600}
+  .tabs .n.hot{background:var(--accent);color:var(--accent-ink)}
+  .list{display:flex;flex-direction:column;gap:12px;margin-top:14px}
+  .card{border-radius:18px;background:var(--card);border:1px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:10px}
+  .card.siparis{box-shadow:inset 0 3px 0 var(--accent)}
+  .card.istek{box-shadow:inset 0 3px 0 var(--warm)}
+  .card.flash{animation:flash 1s ease-in-out 3}
+  .card.done{opacity:.6}
+  .ch{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--text)}
+  .masa{font-family:'DM Serif Display',Georgia,serif;font-size:38px;line-height:1;color:var(--text)}
+  .meta{display:flex;flex-direction:column;align-items:flex-end;gap:4px;font-size:12px;color:var(--soft);text-align:right}
+  .type{font-size:10.5px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase}
+  .card.siparis .type{color:var(--accent)} .card.istek .type{color:var(--warm)}
+  .items{display:flex;flex-direction:column}
+  .it{display:flex;align-items:baseline;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+  .it span:first-child{font-family:'DM Serif Display',Georgia,serif;font-size:22px;line-height:1.2}
+  .it::after{content:'';order:1;flex:1;min-width:12px;border-bottom:1.5px dotted #A89F8C;transform:translateY(-5px)}
+  .it span:last-child{order:2;flex:0 0 auto;font-size:15px;font-weight:600;color:var(--muted)}
+  .note{padding:10px 12px;border-radius:12px;background:#F6E6DA;color:#8A4520;font-size:16px;font-weight:600}
+  .tot{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:var(--soft)} .tot b{font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:26px;color:var(--text)}
+  .req{margin:0;font-family:'DM Serif Display',Georgia,serif;font-size:28px;line-height:1.2}
+  .act{display:flex;gap:8px;margin-top:4px}
+  .act button{flex:1;min-height:54px;border-radius:999px;border:0;font:600 16px Inter,sans-serif;cursor:pointer}
+  .b-al{background:var(--accent);color:var(--accent-ink)}
+  .card.istek .b-al{background:var(--warm);color:#FFF8F0}
+  .card.hesap{box-shadow:inset 0 3px 0 var(--teal)}
+  .card.hesap .type{color:var(--teal)}
+  .card.hesap .b-al{background:var(--teal);color:#F4FBFA}
+  .act .b3{flex:0 0 auto;padding:0 18px;background:transparent;color:#B3261E;border:1px solid #D9A39C !important}
+  .act .b3.armed{background:#B3261E;color:#FFF}
+  .rejl{align-self:flex-start;padding:4px 10px;border-radius:999px;background:#F7DEDA;color:#B3261E;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+  .b-sv{background:transparent;color:var(--text);border:1px solid var(--text) !important}
+  .empty{padding:40px 16px;text-align:center;font-family:'DM Serif Display',Georgia,serif;font-style:italic;font-size:17px;color:var(--soft);border:1px dashed var(--line);border-radius:18px}
+  .foot{margin-top:22px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--soft)}
+  .linkbtn{min-height:44px;border:0;background:transparent;color:var(--muted);font:500 13px Inter,sans-serif;text-decoration:underline;cursor:pointer}
+  .toast{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translateX(-50%);z-index:50;max-width:calc(100% - 28px);padding:12px 18px;border-radius:999px;background:var(--text);color:var(--bg);font-weight:600;font-size:15px;box-shadow:0 10px 30px rgba(35,38,28,.3)}
+  @keyframes flash{0%,100%{background:var(--card)}50%{background:#EFE3B8}}
+  @media (prefers-reduced-motion: reduce){.card.flash,.tb.warn{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand"><span>get</span><b>misafir</b></div>
+    <span class="chip" id="mode"><i></i>Demo modu · bu cihaz</span>
+  </div>
+  <p class="kick">Garson paneli</p>
+  <h1 id="title">Lodos</h1>
+  <p class="sub">Siparişler ve istekler Türkçe, masa numarasıyla düşer.</p>
+  <div class="rule"></div>
+
+  <div class="tools">
+    <button type="button" class="tb" id="soundBtn" aria-pressed="false">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+      <span id="soundTxt">Sesli bildirimi aç</span>
+    </button>
+    <button type="button" class="tb gold" id="demoBtn">+ Örnek sipariş düşür</button>
+  </div>
+
+  <div class="tabs" role="tablist" aria-label="Sipariş durumu">
+    <button type="button" role="tab" data-tab="yeni" aria-selected="true">Yeni<span class="n" id="n-yeni">0</span></button>
+    <button type="button" role="tab" data-tab="alindi" aria-selected="false">Alınan<span class="n" id="n-alindi">0</span></button>
+    <button type="button" role="tab" data-tab="bitti" aria-selected="false">Biten<span class="n" id="n-bitti">0</span></button>
+  </div>
+
+  <div class="list" id="list" aria-live="polite"></div>
+
+  <div class="foot">
+    <span>Menüyü aynı telefonda başka bir sekmede açıp sipariş gönderin.</span>
+    <button type="button" class="linkbtn" id="clearBtn">Listeyi temizle</button>
+  </div>
+</div>
+
+<script>
+/* ---------- Ayarlar ---------- */
+var PANEL = {
+  isletme: 'Lodos',
+  kod: 'lodos',          // menüdeki BIZ.kod ile aynı olmalı
+  // Örnek sipariş için ürünler (demo)
+  ornek: [['Humus',180],['Haydari',180],['Kalamar Tava',380],['Izgara Levrek',690],['Izgara Köfte',520],['Lodos',420],['Mojito',380],['Rakı (duble)',520],['Fıçı Bira (50 cl)',260],['Ev Yapımı Limonata',160]],
+  ornekNot: ['Buzsuz','Acısız','Soğansız'],
+  ornekIstek: ['Hesap, lütfen.','Su alabilir miyim?','Biraz buz alabilir miyim?','Hesabı ayrı ayrı ödeyebilir miyiz?']
+};
+var DIL = { tr:'Türkçe', en:'İngilizce', de:'Almanca', ru:'Rusça' };
+
+/* ---------- Veri kanalı (demo: bu cihaz; canlı: Firebase) ---------- */
+var KEY = 'gm_bus_' + PANEL.kod, bc = null;
+try { bc = new BroadcastChannel(KEY); } catch(e) {}
+var Bus = {
+  all: function(){ try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch(e) { return []; } },
+  save: function(a){ try { localStorage.setItem(KEY, JSON.stringify(a.slice(-80))); } catch(e) {} try { if (bc) bc.postMessage('x'); } catch(e) {} },
+  on: function(cb){ window.addEventListener('storage', function(e){ if (e.key === KEY) cb(); }); if (bc) bc.onmessage = cb; }
+};
+
+function el(tag, cls, txt){ var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+function tl(n){ return n.toLocaleString('tr-TR') + ' ₺'; }
+function ago(t){ var s = Math.round((Date.now() - t) / 1000); if (s < 45) return 'şimdi'; var m = Math.round(s / 60); if (m < 60) return m + ' dk önce'; return Math.floor(m / 60) + ' sa önce'; }
+function bucket(m){ if (m.status === 'yeni') return 'yeni'; if (m.type === 'siparis' && m.status === 'alindi') return 'alindi'; return 'bitti'; }
+
+var tab = 'yeni', known = null, flashIds = {};
+
+/* ---------- Ses ---------- */
+var soundOn = false, actx = null;
+/* Zil sesi: yumuşak, çan benzeri. Türüne göre farklı melodi. */
+var MEL = { siparis:[784, 988, 1175], istek:[988, 740], hesap:[1047, 1319, 1047] };
+var master = null;
+function chime(kind){
+  if (!soundOn || !actx) return;
+  try {
+    if (!master) { var comp = actx.createDynamicsCompressor(); master = actx.createGain(); master.gain.value = 0.9; master.connect(comp); comp.connect(actx.destination); }
+    var t0 = actx.currentTime + 0.02;
+    (MEL[kind] || MEL.siparis).forEach(function(f, n){
+      var t = t0 + n * 0.16;
+      [[1, 1], [2, 0.28], [3.01, 0.08]].forEach(function(pt){
+        var o = actx.createOscillator(), g = actx.createGain(), dur = 1.5 / pt[0] + 0.2;
+        o.type = 'sine'; o.frequency.value = f * pt[0];
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(0.26 * pt[1], t + 0.008);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+        o.connect(g); g.connect(master); o.start(t); o.stop(t + dur + 0.05);
+      });
+    });
+  } catch(e) {}
+}
+function kindOf(m){ return m.type === 'siparis' ? 'siparis' : (m.kind || 'istek'); }
+function beep(m){ chime(m ? kindOf(m) : 'siparis'); }
+/* Onaylanmayan sipariş/istek varken hatırlatma: her 7 saniyede bir */
+var HATIRLAT_SN = 7;
+setInterval(function(){
+  var y = Bus.all().filter(function(m){ return m.status === 'yeni'; });
+  if (!y.length) return;
+  beep(y[y.length - 1]);
+  try { if (navigator.vibrate) navigator.vibrate([120, 60, 120]); } catch(e) {}
+}, HATIRLAT_SN * 1000);
+document.getElementById('soundBtn').addEventListener('click', function(){
+  soundOn = !soundOn;
+  if (soundOn && !actx) { try { actx = new (window.AudioContext || window.webkitAudioContext)(); } catch(e) {} }
+  if (actx && actx.state === 'suspended') actx.resume();
+  this.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
+  document.getElementById('soundTxt').textContent = soundOn ? 'Sesli bildirim açık' : 'Sesli bildirimi aç';
+  if (soundOn) beep();
+  render();
+});
+
+function toast(t){
+  var old = document.querySelector('.toast'); if (old) old.parentNode.removeChild(old);
+  var x = el('div', 'toast', t); x.setAttribute('role', 'status'); document.body.appendChild(x);
+  setTimeout(function(){ if (x.parentNode) x.parentNode.removeChild(x); }, 3200);
+}
+
+/* ---------- Ekran ---------- */
+function setStatus(id, st){
+  var a = Bus.all(); a.forEach(function(m){ if (m.id === id) m.status = st; }); Bus.save(a); render();
+}
+function card(m){
+  var c = el('article', 'card ' + m.type + (m.kind ? ' ' + m.kind : '') + (bucket(m) === 'bitti' ? ' done' : '') + (flashIds[m.id] ? ' flash' : ''));
+  var h = el('div', 'ch'); h.appendChild(el('div', 'masa', 'Masa ' + m.masa));
+  var meta = el('div', 'meta'); meta.appendChild(el('span', 'type', m.type === 'siparis' ? 'Sipariş' : m.kind === 'hesap' ? 'Hesap' : 'İstek'));
+  meta.appendChild(el('span', null, ago(m.t) + ' · Müşteri: ' + (DIL[m.lang] || m.lang))); h.appendChild(meta); c.appendChild(h);
+  if (m.status === 'red') c.appendChild(el('div', 'rejl', 'Reddedildi'));
+  if (m.type === 'siparis') {
+    var its = el('div', 'items');
+    m.items.forEach(function(it){ var r = el('div', 'it'); r.appendChild(el('span', null, it.q + ' × ' + it.tr)); r.appendChild(el('span', null, tl(it.sum))); its.appendChild(r); });
+    c.appendChild(its);
+    if (m.notes && m.notes.length) c.appendChild(el('div', 'note', 'Not: ' + m.notes.join(', ')));
+    var t = el('div', 'tot'); t.appendChild(el('span', null, 'Toplam')); t.appendChild(el('b', null, tl(m.total))); c.appendChild(t);
+  } else {
+    c.appendChild(el('p', 'req', m.text));
+  }
+  var act = el('div', 'act');
+  if (m.status === 'yeni') {
+    var b = el('button', 'b-al', m.type === 'siparis' ? 'Aldım' : 'Geliyorum'); b.type = 'button';
+    b.addEventListener('click', function(){ setStatus(m.id, 'alindi'); });
+    act.appendChild(b);
+    var r = el('button', 'b3', 'Reddet'), armed = false, tt = null; r.type = 'button';
+    r.addEventListener('click', function(){
+      if (!armed) { armed = true; r.textContent = 'Emin misiniz?'; r.classList.add('armed'); tt = setTimeout(function(){ armed = false; r.textContent = 'Reddet'; r.classList.remove('armed'); }, 3000); return; }
+      clearTimeout(tt); setStatus(m.id, 'red'); toast('Masa ' + m.masa + ': reddedildi');
+    });
+    act.appendChild(r);
+  } else if (m.type === 'siparis' && m.status === 'alindi') {
+    var s = el('button', 'b-sv', 'Servis edildi'); s.type = 'button';
+    s.addEventListener('click', function(){ setStatus(m.id, 'servis'); });
+    act.appendChild(s);
+  }
+  if (act.childNodes.length) c.appendChild(act);
+  return c;
+}
+function render(){
+  var all = Bus.all(), counts = { yeni:0, alindi:0, bitti:0 };
+  all.forEach(function(m){ counts[bucket(m)]++; });
+  Object.keys(counts).forEach(function(k){ var n = document.getElementById('n-' + k); n.textContent = counts[k]; n.classList.toggle('hot', k === 'yeni' && counts[k] > 0); });
+  document.title = (counts.yeni ? '(' + counts.yeni + ') ' : '') + 'Garson paneli · ' + PANEL.isletme;
+  var sbtn = document.getElementById('soundBtn'); sbtn.classList.toggle('warn', !soundOn && counts.yeni > 0);
+  if (!soundOn) document.getElementById('soundTxt').textContent = counts.yeni > 0 ? 'Bekleyen var · sesi açın' : 'Sesli bildirimi aç';
+  var list = document.getElementById('list'); list.textContent = '';
+  var rows = all.filter(function(m){ return bucket(m) === tab; });
+  rows.sort(function(a, b){ return tab === 'yeni' ? a.t - b.t : b.t - a.t; });
+  if (!rows.length) {
+    list.appendChild(el('div', 'empty', tab === 'yeni' ? 'Yeni sipariş yok. Müşteri menüden “Siparişi gönder” dediğinde burada görünür.' : 'Burada henüz bir şey yok.'));
+    return;
+  }
+  rows.forEach(function(m){ list.appendChild(card(m)); });
+}
+function check(){
+  var all = Bus.all(), fresh = [];
+  if (known) all.forEach(function(m){ if (!known[m.id] && m.status === 'yeni') fresh.push(m); });
+  known = {}; all.forEach(function(m){ known[m.id] = 1; });
+  if (fresh.length) {
+    fresh.forEach(function(m){ flashIds[m.id] = 1; setTimeout(function(){ delete flashIds[m.id]; }, 3200); });
+    var f = fresh[fresh.length - 1];
+    beep(f); try { if (navigator.vibrate) navigator.vibrate([180, 80, 180]); } catch(e) {}
+    toast('Masa ' + f.masa + ': ' + (f.type === 'siparis' ? 'yeni sipariş' : f.text));
+    if (tab !== 'yeni') selectTab('yeni');
+  }
+  render();
+}
+function selectTab(t){
+  tab = t;
+  document.querySelectorAll('.tabs button').forEach(function(b){ b.setAttribute('aria-selected', b.dataset.tab === t ? 'true' : 'false'); });
+  render();
+}
+document.querySelectorAll('.tabs button').forEach(function(b){ b.addEventListener('click', function(){ selectTab(b.dataset.tab); }); });
+
+/* ---------- Demo ---------- */
+function pick(a){ return a[Math.floor(Math.random() * a.length)]; }
+document.getElementById('demoBtn').addEventListener('click', function(){
+  var a = Bus.all(), masa = String(1 + Math.floor(Math.random() * 14)), langs = ['en','de','ru','en','tr'];
+  var m;
+  if (Math.random() < 0.3) {
+    m = { id:'d' + Date.now().toString(36), type:'istek', masa:masa, lang:pick(langs), t:Date.now(), status:'yeni', text:pick(PANEL.ornekIstek) };
+  } else {
+    var n = 2 + Math.floor(Math.random() * 3), used = {}, items = [], total = 0;
+    while (items.length < n) { var p = pick(PANEL.ornek); if (used[p[0]]) continue; used[p[0]] = 1; var q = 1 + Math.floor(Math.random() * 2); items.push({ tr:p[0], q:q, sum:q * p[1] }); total += q * p[1]; }
+    m = { id:'d' + Date.now().toString(36), type:'siparis', masa:masa, lang:pick(langs), t:Date.now(), status:'yeni', items:items, total:total, notes: Math.random() < 0.5 ? [pick(PANEL.ornekNot)] : [] };
+  }
+  a.push(m); Bus.save(a); check();
+});
+document.getElementById('clearBtn').addEventListener('click', function(){ Bus.save([]); known = {}; render(); });
+
+document.getElementById('title').textContent = PANEL.isletme;
+Bus.on(check);
+setInterval(render, 30000);
+check();
+</script>
+</body>
+</html>

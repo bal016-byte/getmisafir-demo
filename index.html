@@ -1,0 +1,1330 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F6F1E6">
+<title>Menü · Lodos Restoran &amp; Bar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+  :root{
+    --bg:#F6F1E6; --card:#FFFFFF; --tile:#EEF0E4; --line:#E3DBCB; --text:#23261C;
+    --muted:#55584A; --soft:#6B6758; --accent:#566828; --accent-ink:#FFFFFF; --warm:#B4602F;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:560px;margin:0 auto;padding:0 18px calc(32px + env(safe-area-inset-bottom))}
+  .wrap.has-talk{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+  .wrap.has-cart{padding-bottom:calc(170px + env(safe-area-inset-bottom))}
+
+  .topbar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:12px}
+  .langs{display:flex;gap:4px}
+  .langs button{min-width:44px;min-height:36px;padding:0 8px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--muted);font:600 12px Inter,sans-serif;letter-spacing:.5px;cursor:pointer}
+  .langs button[aria-pressed="true"]{background:var(--text);border-color:var(--text);color:var(--bg)}
+  .wifi-btn{display:flex;align-items:center;gap:6px;min-height:36px;padding:0 12px 0 10px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--accent);font:600 12px Inter,sans-serif;cursor:pointer}
+
+  header{padding:22px 0 16px;text-align:center}
+  .brand{margin:0;font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:52px;line-height:1;letter-spacing:.5px;color:var(--text)}
+  .brand-sub{margin:6px 0 0;font-size:12px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--accent)}
+  .tag{margin:10px 0 0;font-size:14px;color:var(--muted)}
+  .demo{display:inline-block;margin-top:10px;padding:3px 10px;border-radius:999px;border:1px dashed var(--warm);color:var(--warm);font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase}
+  .rule{height:1px;margin:18px auto 0;width:120px;background:var(--accent);opacity:.5}
+
+  .explore{display:flex;gap:10px;margin:14px 0 4px}
+  .explore button{flex:1 1 0;min-width:0;display:flex;align-items:center;gap:10px;min-height:56px;padding:10px 14px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--text);font:600 14px Inter,sans-serif;text-align:left;cursor:pointer}
+  .explore button svg{flex:0 0 auto;color:var(--accent)}
+  .explore button small{display:block;font-weight:400;font-size:12px;color:var(--soft)}
+  .tx-or{margin:14px 0;display:flex;align-items:center;gap:10px;font-size:12px;color:var(--soft);text-transform:uppercase;letter-spacing:1px}
+  .tx-or::before,.tx-or::after{content:'';flex:1;height:1px;background:var(--line)}
+  .tx-card{padding:16px;border-radius:16px;border:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
+  .tx-tag{align-self:flex-start;padding:3px 9px;border-radius:999px;background:var(--line);color:var(--muted);font-size:11px;font-weight:600;letter-spacing:.6px;text-transform:uppercase}
+  .tx-name{margin:0;font-size:20px;font-weight:700}
+  .tx-call{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;border-radius:999px;background:var(--text);color:var(--bg);font:600 16px Inter,sans-serif;text-decoration:none}
+  .tx-help{margin:0;font-size:13px;color:var(--muted)}
+  .tx-tr{margin:0;padding:14px;border-radius:12px;background:var(--bg);font-size:18px;font-weight:600;line-height:1.45}
+  .tx-sent{margin:0;font-size:15px;font-weight:600;color:var(--accent)}
+
+  nav{position:sticky;top:0;z-index:5;background:rgba(246,241,230,.95);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);margin:0 -18px;padding:12px 18px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+  nav::-webkit-scrollbar{display:none}
+  nav button{flex:0 0 auto;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--text);font:500 14px Inter,sans-serif;cursor:pointer}
+  nav button svg{color:var(--accent)}
+  nav button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+  nav button[aria-pressed="true"] svg{color:var(--accent-ink)}
+
+  h2{margin:26px 0 12px;font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:28px;letter-spacing:.2px}
+  .list{display:flex;flex-direction:column;gap:10px}
+  .item{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px}
+  .row1{display:flex;gap:14px;align-items:flex-start}
+  .row1 > div:last-child{min-width:0;flex:1}
+  .row2{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:12px;border-top:1px dashed var(--line)}
+  .icon-tile{flex:0 0 auto;width:58px;height:58px;border-radius:16px;background:var(--tile);display:flex;align-items:center;justify-content:center;color:var(--accent)}
+  .item h3{margin:0 0 3px;font-size:17px;font-weight:600}
+  .trname{display:block;margin:-1px 0 4px;font-size:12px;font-style:italic;color:var(--soft)}
+  .item p{margin:0;font-size:14px;line-height:1.5;color:var(--muted)}
+  .meta{display:block;margin-top:6px;font-size:11.5px;line-height:1.35;color:var(--soft)}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+  .t{font-size:11px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;padding:2px 8px;border-radius:999px}
+  .t-sig{background:#F6E6DA;color:#8A4520}
+  .t-veg{background:#E7EDD6;color:#3F4E17}
+  .t-alc{background:#ECE7F3;color:#4B3A6B}
+  .price{font-size:20px;font-weight:700;color:var(--text);white-space:nowrap}
+  .qty{display:flex;align-items:center;gap:2px;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:2px}
+  .qty button,.add{width:40px;height:40px;border-radius:50%;border:0;font:600 20px Inter,sans-serif;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .qty .minus{background:transparent;color:var(--text)}
+  .qty .plus,.add{background:var(--accent);color:var(--accent-ink)}
+  .qty span{min-width:22px;text-align:center;font-weight:600}
+  [hidden]{display:none!important}
+
+  /* ---------- Dergi görünümü ---------- */
+  nav{gap:20px;border-bottom:1px solid var(--line);padding-top:6px;padding-bottom:0}
+  nav button{border:0;border-radius:0;background:transparent;padding:0 2px;color:var(--muted);border-bottom:2px solid transparent;font-weight:500}
+  nav button svg{display:none}
+  nav button[aria-pressed="true"]{background:transparent;color:var(--text);border-bottom-color:var(--text);font-weight:600}
+  .sec-head{margin:34px 0 0}
+  .sec-no{display:flex;justify-content:space-between;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--warm)}
+  .sec-no span:last-child{color:var(--soft)}
+  .sec-head h2{margin:6px 0 0;font-size:50px;line-height:1;letter-spacing:-.5px}
+  .deck{margin:10px 0 0;font-family:'DM Serif Display',Georgia,serif;font-style:italic;font-size:18px;line-height:1.35;color:var(--muted)}
+  .sec-rule{height:1px;background:var(--text);margin-top:16px}
+  .ed{display:flex;gap:12px;align-items:flex-start;padding:16px 0;border-bottom:1px solid var(--line)}
+  .ed-main{flex:1;min-width:0}
+  .ed-tags{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:5px;font-size:10.5px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase}
+  .ed-sig{color:#A4521F} .ed-veg{color:#4E6020} .ed-alc{color:#6B5590}
+  .ed-top{display:flex;align-items:baseline;gap:8px}
+  .ed-top h3{margin:0;font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:24px;line-height:1.15;min-width:0}
+  .lead{flex:1;min-width:14px;border-bottom:1.5px dotted #A89F8C;transform:translateY(-5px)}
+  .ed-price{font-size:15px;font-weight:600;white-space:nowrap}
+  .ed .trname{margin:3px 0 0}
+  .ed-desc{margin:5px 0 0;font-family:'DM Serif Display',Georgia,serif;font-style:italic;font-size:15.5px;line-height:1.4;color:var(--muted)}
+  .ed-meta{display:block;margin-top:6px;font-size:10.5px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--soft)}
+  .ed .add{width:44px;height:44px;background:transparent;border:1px solid var(--text);color:var(--text)}
+  .ed.off .ed-top h3,.ed.off .ed-desc,.ed.off .ed-price{opacity:.5}
+  .soldout{flex:0 0 auto;padding:7px 11px;border-radius:999px;border:1px solid var(--warm);color:var(--warm);font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;white-space:nowrap}
+  .chef{margin:24px 0 8px;text-align:center}
+  .chef blockquote{margin:0;font-family:'DM Serif Display',Georgia,serif;font-style:italic;font-size:22px;line-height:1.3;color:var(--warm)}
+  .chef figcaption{margin-top:8px;font-size:10.5px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--soft)}
+
+  /* ---------- Hikâyeler ---------- */
+  .stories-h{margin:22px 0 10px;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--warm)}
+  .stories{display:flex;gap:12px;overflow-x:auto;margin:0 -18px;padding:2px 18px 6px;scrollbar-width:none}
+  .stories::-webkit-scrollbar{display:none}
+  .st-b{flex:0 0 auto;width:76px;display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:transparent;padding:0;color:var(--text);font:500 12px Inter,sans-serif;cursor:pointer}
+  .st-ring{width:72px;height:72px;border-radius:50%;padding:3px;background:conic-gradient(var(--warm),#E0A93A,var(--accent),var(--warm))}
+  .st-ring.seen{background:var(--line)}
+  .st-in{width:100%;height:100%;border-radius:50%;border:3px solid var(--bg);background:var(--tile);display:flex;align-items:center;justify-content:center;color:var(--accent)}
+  .st-b .n{max-width:76px;line-height:1.2;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .story{position:fixed;inset:0;z-index:55;color:#F6F1E6;overflow:hidden}
+  .sv-in{position:relative;max-width:560px;height:100%;margin:0 auto;display:flex;flex-direction:column;padding:12px 16px calc(18px + env(safe-area-inset-bottom))}
+  .sv-bars{display:flex;gap:4px}
+  .sv-bars i{flex:1;height:3px;border-radius:2px;background:rgba(246,241,230,.3);overflow:hidden}
+  .sv-bars i b{display:block;height:100%;width:0;background:#F6F1E6}
+  .sv-bars i.done b{width:100%}
+  .sv-bars i.now b{animation:svfill 5s linear forwards}
+  @keyframes svfill{to{width:100%}}
+  .sv-head{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;margin-top:12px}
+  .sv-who{display:flex;align-items:center;gap:10px}
+  .sv-av{width:36px;height:36px;border-radius:50%;background:#F6F1E6;color:#23261C;display:inline-flex;align-items:center;justify-content:center;font-family:'DM Serif Display',Georgia,serif;font-size:17px}
+  .sv-who b{display:block;font-size:14px;font-weight:600} .sv-who small{display:block;font-size:12px;opacity:.8}
+  .sv-x{width:44px;height:44px;border-radius:50%;border:0;background:rgba(246,241,230,.16);color:#F6F1E6;font-size:22px;cursor:pointer}
+  .sv-art{flex:1;min-height:150px;display:flex;align-items:center;justify-content:center}
+  .sv-disc{width:min(62vw,250px);aspect-ratio:1/1;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#F6F1E6}
+  .sv-tag{display:inline-block;padding:5px 11px;border-radius:999px;background:#F2B705;color:#23261C;font-size:11px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase}
+  .sv-name{margin:10px 0 0;font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:clamp(44px,13vw,68px);line-height:.95}
+  .sv-tr{display:block;margin-top:6px;font-size:13px;font-style:italic;opacity:.8}
+  .sv-desc{margin:10px 0 0;font-size:16px;line-height:1.5;opacity:.92}
+  .sv-meta{margin:8px 0 0;font-size:11px;font-weight:600;letter-spacing:1.3px;text-transform:uppercase;opacity:.75}
+  .sv-foot{position:relative;z-index:2;display:flex;align-items:center;gap:12px;margin-top:18px}
+  .sv-price{font-family:'DM Serif Display',Georgia,serif;font-size:36px;line-height:1;white-space:nowrap}
+  .sv-add{flex:1;min-height:56px;border:0;border-radius:999px;background:#F6F1E6;color:#23261C;font:700 16px Inter,sans-serif;cursor:pointer}
+  .sv-nav{position:absolute;top:80px;bottom:120px;width:36%;z-index:1;border:0;background:transparent;cursor:pointer}
+  .sv-prev{left:0} .sv-next{right:0}
+
+  /* ---------- Ne yesem? ---------- */
+  .ny-card{width:100%;margin:14px 0 0;display:flex;align-items:center;gap:14px;padding:16px 18px;border:0;border-radius:18px;background:var(--text);color:var(--bg);text-align:left;cursor:pointer}
+  .ny-card .k{display:block;font-size:10.5px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:#F2B705}
+  .ny-card b{display:block;margin-top:2px;font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:26px;line-height:1.1}
+  .ny-card small{display:block;margin-top:4px;font-size:13px;color:#CFD3BC}
+  .ny-card .arr{margin-left:auto;width:44px;height:44px;flex:0 0 auto;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:flex;align-items:center;justify-content:center;font-size:20px}
+  .ny{position:fixed;inset:0;z-index:50;background:var(--bg);overflow:auto}
+  .ny-in{max-width:560px;min-height:100%;margin:0 auto;display:flex;flex-direction:column;padding:14px 18px calc(20px + env(safe-area-inset-bottom))}
+  .ny-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .ny-ib{width:44px;height:44px;flex:0 0 auto;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:20px;line-height:1;cursor:pointer}
+  .ny-dots{display:flex;gap:6px}
+  .ny-dots i{width:22px;height:6px;border-radius:3px;background:var(--line)}
+  .ny-dots i.on{background:var(--accent)}
+  .ny-k{margin:26px 0 0;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--warm)}
+  .ny-q{margin:8px 0 18px;font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:38px;line-height:1.05}
+  .ny-chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .ny-chips button{min-height:72px;border-radius:18px;border:1px solid var(--line);background:var(--card);color:var(--text);font:400 30px 'DM Serif Display',Georgia,serif;cursor:pointer}
+  .ny-chips button[aria-pressed="true"],.ny-opt[aria-pressed="true"]{background:var(--text);border-color:var(--text);color:var(--bg)}
+  .ny-opts{display:flex;flex-direction:column;gap:10px}
+  .ny-opt{display:flex;align-items:center;gap:14px;min-height:76px;padding:12px 16px;border-radius:18px;border:1px solid var(--line);background:var(--card);color:var(--text);text-align:left;cursor:pointer}
+  .ny-opt svg{flex:0 0 auto;color:var(--accent)}
+  .ny-opt b{display:block;font-size:16px;font-weight:600}
+  .ny-opt small{display:block;margin-top:2px;font-size:13px;color:var(--muted)}
+  .ny-opt[aria-pressed="true"] small{color:#CFD3BC}
+  .ny-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 0;border-bottom:1px solid var(--line);font-size:16px;font-weight:600}
+  .ny-tg{display:flex;gap:6px}
+  .ny-tg button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--text);font:600 14px Inter,sans-serif;cursor:pointer}
+  .ny-tg button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  .ny-foot{margin-top:auto;padding-top:22px;display:flex;flex-direction:column;gap:6px}
+  .ny-band{margin-top:14px;padding:18px;border-radius:22px;background:var(--text);color:var(--bg)}
+  .ny-band .ny-k{margin:0;color:#F2B705;font-family:Inter,sans-serif;font-style:normal;font-size:11px;line-height:1.5}
+  .ny-band h2{margin:6px 0 0;font-size:36px;line-height:1.05}
+  .ny-band p{margin:8px 0 0;font-family:'DM Serif Display',Georgia,serif;font-style:italic;font-size:16px;color:#E4E7D6}
+  .ny-course{margin:18px 0 2px;font-size:10.5px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--warm)}
+  .ny-line{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+  .ny-line .nm{flex:1;min-width:0;font-family:'DM Serif Display',Georgia,serif;font-size:20px;line-height:1.2}
+  .ny-line .pr{font-size:14px;font-weight:600;white-space:nowrap}
+  .ny-line .chg{min-height:40px;padding:0 6px;border:0;background:transparent;color:var(--muted);font:500 12px Inter,sans-serif;text-decoration:underline;cursor:pointer}
+  .ny-sum{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:18px;font-size:13px;color:var(--muted)}
+  .ny-sum b{font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:32px;color:var(--text)}
+  @media (prefers-reduced-motion: reduce){.sv-bars i.now b{animation:none;width:100%}}
+
+  footer{margin-top:32px;padding-top:20px;border-top:1px solid var(--line);text-align:center;font-size:13px;color:var(--soft);line-height:1.7}
+  .review{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font:600 15px Inter,sans-serif;text-decoration:none;margin-top:16px}
+  .powered{display:block;margin-top:18px;font-size:12px;color:var(--soft)}
+  .powered a{color:var(--accent);font-weight:600}
+
+  /* bottom controls */
+  .talk{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:20;display:flex;align-items:center;gap:8px;min-height:52px;padding:0 20px 0 16px;border:0;border-radius:999px;background:var(--text);color:var(--bg);font:600 15px Inter,sans-serif;box-shadow:0 8px 24px rgba(35,38,28,.25);cursor:pointer}
+  body.cart-on .talk{bottom:calc(88px + env(safe-area-inset-bottom))}
+  .cartbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));z-index:21;width:calc(100% - 24px);max-width:536px;min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 18px;border:0;border-radius:18px;background:var(--accent);color:var(--accent-ink);font:600 15px Inter,sans-serif;box-shadow:0 8px 24px rgba(35,38,28,.3);cursor:pointer}
+  .cartbar .l{display:flex;align-items:center;gap:10px}
+  .cartbar .badge{min-width:26px;height:26px;padding:0 7px;border-radius:999px;background:var(--accent-ink);color:var(--accent);font-size:13px;display:inline-flex;align-items:center;justify-content:center}
+
+  /* sheets */
+  .sheet-bg{position:fixed;inset:0;z-index:30;background:rgba(35,38,28,.45);display:flex;align-items:flex-end;justify-content:center}
+  .sheet{width:100%;max-width:560px;max-height:85vh;overflow:auto;background:var(--card);border-radius:22px 22px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom))}
+  .sheet-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+  .sheet h2{margin:0;font-size:24px}
+  .sub{margin:6px 0 14px;font-size:13px;color:var(--muted);line-height:1.5}
+  .x{flex:0 0 auto;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--text);font-size:22px;line-height:1;cursor:pointer}
+  .phrases,.words{display:flex;flex-direction:column;gap:8px}
+  .phrases button,.word{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:500 16px Inter,sans-serif;text-align:left;cursor:pointer}
+  .phrases button > span{display:flex;flex-direction:column;gap:2px}
+  .phrases small{font-size:12px;font-style:italic;color:var(--soft);font-weight:400}
+  div.word{cursor:default}
+  .word .w-tr{display:block;font-size:19px;font-weight:700;color:var(--accent)}
+  .word .w-mean{display:block;font-size:14px}
+  .word .w-pron{display:block;font-size:12px;color:var(--soft);font-style:italic}
+  .word > svg{flex:0 0 auto;margin-left:auto;color:var(--accent)}
+  .wf-row{display:flex;flex-direction:column;gap:4px;padding:14px 0;border-bottom:1px solid var(--line)}
+  .wf-row:last-of-type{border-bottom:0}
+  .wf-lbl{font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--soft)}
+  .wf-val{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:20px;font-weight:600;overflow-wrap:anywhere}
+  .copy{flex:0 0 auto;display:flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;border:0;background:var(--accent);color:var(--accent-ink);font:600 14px Inter,sans-serif;cursor:pointer}
+  .copy.done{background:#2F7D4F}
+  .cline{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line)}
+  .cline .n{min-width:0;flex:1;font-size:15px}
+  .cline .n small{display:block;font-size:12px;font-style:italic;color:var(--soft)}
+  .cline .s{flex:0 0 auto;min-width:64px;text-align:right;font-weight:600}
+  .notes-lbl{margin:16px 0 8px;font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--soft)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chips button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--text);font:500 14px Inter,sans-serif;cursor:pointer}
+  .chips button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+  .ctotal{display:flex;justify-content:space-between;align-items:baseline;margin:18px 0 14px;font-size:15px;color:var(--muted)}
+  .ctotal b{font-size:26px;color:var(--text)}
+  .cact{display:flex;flex-direction:column;gap:8px}
+  .btn-main{min-height:52px;border:0;border-radius:999px;background:var(--accent);color:var(--accent-ink);font:600 16px Inter,sans-serif;cursor:pointer;padding:0 22px}
+  .btn-line{min-height:48px;border:1px solid var(--text);border-radius:999px;background:transparent;color:var(--text);font:600 15px Inter,sans-serif;cursor:pointer;padding:0 22px}
+  .linkbtn{min-height:44px;border:0;background:transparent;color:var(--muted);font:500 14px Inter,sans-serif;text-decoration:underline;cursor:pointer}
+
+  /* full-screen views */
+  .full{position:fixed;inset:0;z-index:40;background:var(--bg);overflow:auto;padding:32px 22px calc(28px + env(safe-area-inset-bottom))}
+  .full-in{max-width:520px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;justify-content:center;gap:18px;text-align:center}
+  .full .lbl{font-size:13px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent)}
+  .full .big{margin:0;font-size:clamp(30px,8.5vw,48px);line-height:1.2;font-weight:700}
+  .full .orig{margin:0;font-size:15px;color:var(--muted)}
+  .full .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+  .oline{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:22px;font-weight:600;line-height:1.3;text-align:left}
+  .oline span:last-child{flex:0 0 auto;color:var(--muted);font-size:18px;font-weight:500}
+  .onote{font-size:20px;font-weight:600;color:var(--warm)}
+  .ototal{display:flex;justify-content:space-between;align-items:baseline;font-size:20px;font-weight:600}
+  .ototal b{font-size:34px}
+  .masa{display:inline-block;margin:10px 0 0 6px;padding:3px 10px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase}
+  .opill{position:fixed;right:16px;bottom:calc(80px + env(safe-area-inset-bottom));z-index:22;display:flex;align-items:center;gap:8px;max-width:calc(100% - 32px);min-height:44px;padding:0 18px;border:0;border-radius:999px;background:var(--text);color:var(--bg);font:600 13px Inter,sans-serif;box-shadow:0 8px 24px rgba(35,38,28,.3);cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  body.cart-on .opill{bottom:calc(152px + env(safe-area-inset-bottom))}
+  .opill .dot{flex:0 0 auto;width:9px;height:9px;border-radius:50%;background:#F2B705;animation:gmPulse 1.4s ease-in-out infinite}
+  .opill.done .dot{background:#8BC48A;animation:none}
+  .opill.rej .dot{background:#E07A5F;animation:none}
+  .steps{display:flex;gap:8px;text-align:left}
+  .step{flex:1;display:flex;flex-direction:column;gap:8px;font-size:13px;font-weight:600;color:var(--soft)}
+  .step i{display:block;height:6px;border-radius:3px;background:var(--line)}
+  .step.on{color:var(--text)} .step.on i{background:var(--accent)}
+  .step.now i{animation:gmPulse 1.4s ease-in-out infinite}
+  .sl{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:16px;text-align:left}
+  .sl span:last-child{flex:0 0 auto;color:var(--muted)}
+  .snote{font-size:15px;font-weight:600;color:var(--warm);text-align:left}
+  .sreq{margin:0;font-size:22px;font-weight:600}
+  .sent-ok{margin:0;font-size:15px;font-weight:600;color:var(--accent)}
+  .cact .btn-line{width:100%}
+  @keyframes gmPulse{0%,100%{opacity:1}50%{opacity:.35}}
+  @media (prefers-reduced-motion: reduce){.opill .dot,.step.now i{animation:none}}
+
+  /* intro */
+  .intro{position:fixed;inset:0;z-index:60;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:32px 24px;transition:opacity .35s ease}
+  .intro.out{opacity:0}
+  .intro .hi{margin:0;font-size:13px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--accent)}
+  .intro ul{list-style:none;margin:0;padding:0;width:100%;max-width:360px;display:flex;flex-direction:column;gap:10px}
+  .intro li{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:16px;background:var(--card);border:1px solid var(--line);opacity:0;transform:translateY(10px);animation:inIn .45s ease forwards;text-align:left}
+  .intro li svg{flex:0 0 auto;color:var(--accent)}
+  .intro li b{display:block;font-size:15px;font-weight:600}
+  .intro li small{display:block;font-size:12px;color:var(--soft)}
+  .intro .bar{width:100%;max-width:360px;height:3px;border-radius:3px;background:var(--line);overflow:hidden}
+  .intro .bar i{display:block;height:100%;width:100%;background:var(--accent);transform-origin:left;animation:shrink 4.5s linear forwards}
+  .intro .skip{min-height:44px;padding:0 22px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--muted);font:600 14px Inter,sans-serif;cursor:pointer}
+  @keyframes inIn{to{opacity:1;transform:none}}
+  @keyframes shrink{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+  @media (prefers-reduced-motion: reduce){.intro li{animation:none;opacity:1;transform:none}.intro .bar{display:none}.intro{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <button type="button" class="wifi-btn" id="wifiBtn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8.5a15 15 0 0 1 20 0"></path><path d="M5 12a10.5 10.5 0 0 1 14 0"></path><path d="M8.5 15.5a5.5 5.5 0 0 1 7 0"></path><circle cx="12" cy="19" r="1"></circle></svg><span>Wi-Fi</span></button>
+    <div class="langs" role="group" aria-label="Dil / Language">
+      <button type="button" data-l="tr" lang="tr">TR</button>
+      <button type="button" data-l="en" lang="en">EN</button>
+      <button type="button" data-l="de" lang="de">DE</button>
+      <button type="button" data-l="ru" lang="ru">RU</button>
+    </div>
+  </div>
+
+  <header>
+    <h1 class="brand" id="brandName"></h1>
+    <p class="brand-sub" id="brandSub"></p>
+    <p class="tag" id="brandTag"></p>
+    <span class="demo" id="demoBadge"></span><span class="masa" id="masaBadge" hidden></span>
+    <div class="rule"></div>
+  </header>
+
+  <section id="storiesWrap" hidden>
+    <p class="stories-h" id="storiesH"></p>
+    <div class="stories" id="stories"></div>
+  </section>
+  <button type="button" class="ny-card" id="nyCard"><span><span class="k" id="nyK"></span><b id="nyT"></b><small id="nyS"></small></span><span class="arr" aria-hidden="true">→</span></button>
+
+  <div class="explore" id="explore">
+    <button type="button" id="learnBtn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path><path d="M8 9h8M8 12h5"></path></svg><span><span id="learnLbl"></span><small id="learnSub"></small></span></button>
+    <button type="button" id="taxiBtn" hidden><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14v-4.5l-1.8-4.6A2 2 0 0 0 15.3 6.6H8.7a2 2 0 0 0-1.9 1.3L5 12.5z"></path><path d="M5 12.5h14"></path><circle cx="8" cy="17" r="1.6"></circle><circle cx="16" cy="17" r="1.6"></circle><path d="M10 4h4"></path></svg><span><span id="taxiLbl"></span><small id="taxiSub"></small></span></button>
+  </div>
+
+  <nav id="nav"></nav>
+  <div id="sections"></div>
+
+  <footer>
+    <div id="foot"></div>
+    <a class="review" id="footRv" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.4.9-4.6 4.5 1.1 6.4L12 17.4l-5.7 3 1.1-6.4L2.8 9.5l6.4-.9z"></path></svg><span id="footRvTxt"></span></a>
+    <span class="powered" id="powered"></span>
+  </footer>
+</div>
+
+<button type="button" class="talk" id="talkBtn" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"></path><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"></path></svg><span id="talkLbl"></span></button>
+
+<button type="button" class="cartbar" id="cartBar" hidden>
+  <span class="l"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"></path><circle cx="10" cy="20" r="1.4"></circle><circle cx="17" cy="20" r="1.4"></circle></svg><span id="cartBarTxt"></span><span class="badge" id="cartBadge"></span></span>
+  <span id="cartBarTotal"></span>
+</button>
+
+<div class="sheet-bg" id="cartBg" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+    <div class="sheet-head"><h2 id="cartTitle"></h2><button type="button" class="x" id="cartX">&times;</button></div>
+    <div id="cartLines"></div>
+    <p class="notes-lbl" id="notesLbl"></p>
+    <div class="chips" id="chips"></div>
+    <div class="ctotal"><span id="totLbl"></span><b id="cartTotal"></b></div>
+    <div class="cact">
+      <button type="button" class="btn-main" id="sendOrder" hidden></button>
+      <button type="button" class="btn-line" id="showOrder"></button>
+      <button type="button" class="linkbtn" id="clearCart"></button>
+    </div>
+  </div>
+</div>
+
+<button type="button" class="opill" id="oPill" hidden><span class="dot" aria-hidden="true"></span><span id="oPillTxt"></span></button>
+
+<div class="full" id="statusView" role="dialog" aria-modal="true" aria-labelledby="stH" hidden>
+  <div class="full-in">
+    <span class="lbl" id="stLbl"></span>
+    <h2 class="big" id="stH" style="font-size:clamp(28px,7.5vw,40px)"></h2>
+    <div class="steps" id="stSteps"></div>
+    <p class="orig" id="stMsg"></p>
+    <div id="stBody"></div>
+    <div class="row"><button type="button" class="btn-line" id="stClose"></button></div>
+  </div>
+</div>
+
+<div class="full" id="orderView" role="dialog" aria-modal="true" aria-labelledby="orderH" hidden>
+  <div class="full-in" lang="tr">
+    <span class="lbl" id="orderLbl"></span>
+    <h2 id="orderH" style="margin:0">SİPARİŞ</h2>
+    <div id="orderLines"></div>
+    <div class="onote" id="orderNotes"></div>
+    <div class="ototal"><span>Toplam</span><b id="orderTotal"></b></div>
+    <div class="row"><button type="button" class="btn-line" id="orderClose"></button></div>
+  </div>
+</div>
+
+<div class="sheet-bg" id="wifiBg" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="wifiTitle">
+    <div class="sheet-head"><h2 id="wifiTitle"></h2><button type="button" class="x" id="wifiX">&times;</button></div>
+    <div class="wf-row"><span class="wf-lbl" id="wfNetLbl"></span><div class="wf-val"><span id="wfNet"></span></div></div>
+    <div class="wf-row"><span class="wf-lbl" id="wfPassLbl"></span><div class="wf-val"><span id="wfPass"></span>
+      <button type="button" class="copy" id="wfCopy"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span id="wfCopyTxt"></span></button></div></div>
+  </div>
+</div>
+
+<div class="story" id="story" role="dialog" aria-modal="true" aria-labelledby="svName" hidden>
+  <div class="sv-in">
+    <div class="sv-bars" id="svBars"></div>
+    <div class="sv-head"><span class="sv-who"><span class="sv-av" aria-hidden="true">L</span><span><b id="svCat"></b><small id="svPos"></small></span></span><button type="button" class="sv-x" id="svX">&times;</button></div>
+    <div class="sv-art"><div class="sv-disc" id="svDisc"></div></div>
+    <div>
+      <span class="sv-tag" id="svTag" hidden></span>
+      <h2 class="sv-name" id="svName"></h2>
+      <span class="sv-tr" id="svTr" lang="tr" hidden></span>
+      <p class="sv-desc" id="svDesc"></p>
+      <p class="sv-meta" id="svMeta"></p>
+    </div>
+    <div class="sv-foot"><span class="sv-price" id="svPrice"></span><button type="button" class="sv-add" id="svAdd"></button></div>
+    <button type="button" class="sv-nav sv-prev" id="svPrev"></button>
+    <button type="button" class="sv-nav sv-next" id="svNext"></button>
+  </div>
+</div>
+
+<div class="ny" id="ny" role="dialog" aria-modal="true" aria-labelledby="nyQ" hidden>
+  <div class="ny-in" id="nyIn"></div>
+</div>
+
+<div class="sheet-bg" id="taxiBg" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="taxiTitle">
+    <div class="sheet-head"><h2 id="taxiTitle"></h2><button type="button" class="x" id="taxiX">&times;</button></div>
+    <div id="txWaiterBox" style="margin-top:14px">
+      <button type="button" class="btn-main" id="txWaiter" style="width:100%"></button>
+      <p class="tx-sent" id="txSent" role="status" hidden></p>
+      <div class="tx-or" id="txOr"></div>
+    </div>
+    <div class="tx-card" id="txCard">
+      <span class="tx-tag" id="txTag"></span>
+      <p class="tx-name" id="txName"></p>
+      <a class="tx-call" id="txCall" href="#"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"></path></svg><span id="txCallTxt"></span></a>
+      <p class="tx-help" id="txHelp"></p>
+      <p class="tx-tr" id="txTr" lang="tr"></p>
+    </div>
+  </div>
+</div>
+
+<div class="sheet-bg" id="learnBg" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="learnTitle">
+    <div class="sheet-head"><h2 id="learnTitle"></h2><button type="button" class="x" id="learnX">&times;</button></div>
+    <p class="sub" id="learnText"></p>
+    <div class="words" id="words"></div>
+  </div>
+</div>
+
+<div class="sheet-bg" id="talkBg" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="talkTitle">
+    <div class="sheet-head"><h2 id="talkTitle"></h2><button type="button" class="x" id="talkX">&times;</button></div>
+    <p class="sub" id="talkSub"></p>
+    <div class="phrases" id="phrases"></div>
+  </div>
+</div>
+
+<div class="full" id="say" role="dialog" aria-modal="true" aria-labelledby="sayBig" hidden>
+  <div class="full-in">
+    <span class="lbl" id="sayLbl"></span>
+    <p class="big" id="sayBig"></p>
+    <p class="orig" id="sayOrig"></p>
+    <div class="row" id="sayReview" hidden><a class="review" id="rvLink" target="_blank" rel="noopener" style="margin-top:0"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.4.9-4.6 4.5 1.1 6.4L12 17.4l-5.7 3 1.1-6.4L2.8 9.5l6.4-.9z"></path></svg><span id="rvBtn"></span></a></div>
+    <div class="row">
+      <button type="button" class="btn-main" id="saySend" hidden></button>
+      <p class="sent-ok" id="saySent" role="status" hidden></p>
+      <button type="button" class="btn-main" id="sayAgain"></button>
+      <button type="button" class="btn-main" id="sayShow" hidden></button>
+      <button type="button" class="btn-line" id="sayClose"></button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =====================================================================
+   İŞLETME AYARLARI — yeni bir işletme için yalnızca bu bölüm değişir
+   ===================================================================== */
+var BIZ = {
+  name: 'Lodos',
+  sub: { tr:'Restoran & Bar', en:'Restaurant & Bar', de:'Restaurant & Bar', ru:'Ресторан и бар' },
+  tag: { tr:'Ege’nin rüzgârı, sofranın keyfi', en:'The Aegean breeze, the joy of the table', de:'Die Brise der Ägäis, die Freude am Tisch', ru:'Ветер Эгейского моря, радость застолья' },
+  demo: true,                       // demo menü etiketi
+  kod: 'lodos',                     // sipariş kanalı adı (garson paneliyle aynı olmalı)
+  siparis: true,                    // müşteri siparişi garsona gönderebilir
+  wifi: { ag:'Lodos_Misafir', sifre:'lodos2026' },
+  adres: 'Kumbahçe Mah. Rüzgar Sok. No: 12, Bodrum',   // örnek adres (taksi için)
+  // Önerilen partner (reklam). Kaldırmak için: taksi: null
+  taksi: { ad:'Rüzgar Taksi', tel:'+902520000000', telGoster:'0252 000 00 00' },
+  // Hikâyelerde gösterilecek "en çok tercih edilenler" (demo: elle seçildi; canlıda sipariş verisinden gelecek)
+  hikaye: ['lodosKokteyl', 'kalamar', 'levrek', 'humus', 'rakiDuble'],
+  // Şefin notu: hangi bölümde, kaçıncı üründen sonra (0 = ilk üründen sonra)
+  sefNotu: { cat:'meze', after:2,
+    text:{ tr:'Muhammara’yı sıcak pideyle, bir kadeh beyaz şarapla deneyin.', en:'Try the muhammara with warm pide and a glass of white wine.', de:'Probieren Sie die Muhammara mit warmem Pide und einem Glas Weißwein.', ru:'Попробуйте мухаммару с тёплой лепёшкой и бокалом белого вина.' },
+    by:{ tr:'Şefin notu', en:'Chef’s note', de:'Tipp vom Küchenchef', ru:'Совет шефа' } },
+  google: 'https://www.google.com/maps',
+  introSaat: 0,                     // 0 = tanıtım her açılışta; 12 = 12 saatte bir
+  answers: {
+    tuvalet: { tr:'Tuvalet barın arkasında, merdivenin sağında.', en:'The toilet is behind the bar, to the right of the stairs.', de:'Die Toilette ist hinter der Bar, rechts neben der Treppe.', ru:'Туалет за баром, справа от лестницы.' },
+    kart:    { tr:'Evet, kartla ödeyebilirsiniz.', en:'Yes, you can pay by card.', de:'Ja, Sie können mit Karte zahlen.', ru:'Да, можно оплатить картой.' },
+    saat:    { tr:'Her gün 12:00 – 02:00 arası açığız. Mutfak 23:30’da kapanır.', en:'We are open every day from 12:00 to 02:00. The kitchen closes at 23:30.', de:'Wir haben täglich von 12:00 bis 02:00 Uhr geöffnet. Die Küche schließt um 23:30 Uhr.', ru:'Мы работаем ежедневно с 12:00 до 02:00. Кухня закрывается в 23:30.' }
+  }
+};
+
+// Kategoriler ve ürünler: fiyat (price), kalori (kcal), alerjen (alj), etiket (tags: sig=imza, veg=vejetaryen, alc=alkollü)
+// Alerjen kodları: gluten, sut, yumurta, balik, yumusakca, kuruyemis, susam, sulfit
+var CATS = [
+  { id:'meze', icon:'meze', items:[
+    { id:'haydari',   icon:'meze',  price:180, kcal:160, alj:['sut'],               tags:['veg'] },
+    { id:'humus',     icon:'meze',  price:180, kcal:250, alj:['susam'],             tags:['veg'] },
+    { id:'muhammara', icon:'meze',  price:200, kcal:230, alj:['kuruyemis','gluten'],tags:['veg'] },
+    { id:'levrekMarin',icon:'balik',price:280, kcal:180, alj:['balik'],             tags:['sig'] } ]},
+  { id:'ara', icon:'tabak', items:[
+    { id:'kalamar',   icon:'tabak', price:380, kcal:420, alj:['yumusakca','gluten'], tags:[] },
+    { id:'sigara',    icon:'tabak', price:220, kcal:320, alj:['gluten','sut','yumurta'], tags:['veg'] } ]},
+  { id:'ana', icon:'tabak', items:[
+    { id:'levrek',    icon:'balik', price:690, kcal:450, alj:['balik'],             tags:[] },
+    { id:'kofte',     icon:'tabak', price:520, kcal:610, alj:['gluten','yumurta'],  tags:[] },
+    { id:'risotto',   icon:'tabak', price:480, kcal:560, alj:['sut'],               tags:['veg'] } ]},
+  { id:'kokteyl', icon:'kokteyl', items:[
+    { id:'lodosKokteyl', icon:'kokteyl', price:420, kcal:190, alj:[],               tags:['sig','alc'] },
+    { id:'mojito',    icon:'kokteyl', price:380, kcal:210, alj:[],                  tags:['alc'] },
+    { id:'aperol',    icon:'kokteyl', price:400, kcal:170, alj:['sulfit'],          tags:['alc'] } ]},
+  { id:'sarap', icon:'sarap', items:[
+    { id:'beyaz',     icon:'sarap', price:320, kcal:120, alj:['sulfit'],            tags:['alc'] },
+    { id:'kirmizi',   icon:'sarap', price:340, kcal:125, alj:['sulfit'],            tags:['alc'] },
+    { id:'rose',      icon:'sarap', price:320, kcal:120, alj:['sulfit'],            tags:['alc'] } ]},
+  { id:'raki', icon:'raki', items:[
+    { id:'rakiDuble', icon:'raki',  price:520, kcal:230, alj:[],                    tags:['alc'] },
+    { id:'bira',      icon:'bira',  price:260, kcal:215, alj:['gluten'],            tags:['alc'] } ]},
+  { id:'alkolsuz', icon:'ayran', items:[
+    { id:'limonata',  icon:'ayran', price:160, kcal:140, alj:[],                    tags:['veg'] },
+    { id:'ayran',     icon:'ayran', price:70,  kcal:75,  alj:['sut'],               tags:['veg'] },
+    { id:'su',        icon:'su',    price:40,  kcal:0,   alj:[],                    tags:[] } ]}
+];
+
+// Çeviriler: kategori adları ve ürünler [ad, açıklama]
+var TX = {
+  tr: { cats:{ meze:'Mezeler', ara:'Ara sıcaklar', ana:'Ana yemekler', kokteyl:'Kokteyller', sarap:'Şaraplar', raki:'Rakı & Bira', alkolsuz:'Alkolsüz' },
+    items:{
+      haydari:['Haydari','Süzme yoğurt, dereotu, sarımsak ve zeytinyağı.'],
+      humus:['Humus','Nohut, tahin, limon ve zeytinyağı.'],
+      muhammara:['Muhammara','Közlenmiş kırmızı biber, ceviz ve nar ekşisi.'],
+      levrekMarin:['Levrek Marin','İnce dilim levrek, limon, roka ve kapari.'],
+      kalamar:['Kalamar Tava','Çıtır kalamar halkaları, tarator sos ile.'],
+      sigara:['Sigara Böreği','Beyaz peynirli, maydanozlu çıtır börek.'],
+      levrek:['Izgara Levrek','Günlük levrek, mevsim salatası ve közlenmiş sebze.'],
+      kofte:['Izgara Köfte','Ev yapımı köfte, piyaz ve közlenmiş biber.'],
+      risotto:['Mantarlı Risotto','Kremalı mantarlı risotto, parmesan ile.'],
+      lodosKokteyl:['Lodos','İmza kokteylimiz: cin, nar, fesleğen ve limon.'],
+      mojito:['Mojito','Beyaz rom, nane, lime ve soda.'],
+      aperol:['Aperol Spritz','Aperol, köpüklü şarap ve soda.'],
+      beyaz:['Beyaz Şarap (kadeh)','Ege bağlarından, ferah ve meyvemsi.'],
+      kirmizi:['Kırmızı Şarap (kadeh)','Yumuşak içimli, kırmızı meyve aromalı.'],
+      rose:['Roze Şarap (kadeh)','Hafif, çilek ve gül notalı.'],
+      rakiDuble:['Rakı (duble)','8 cl, buz ve su ile servis edilir.'],
+      bira:['Fıçı Bira (50 cl)','Soğuk, ferahlatıcı lager.'],
+      limonata:['Ev Yapımı Limonata','Taze limon ve nane ile.'],
+      ayran:['Ayran','Ev yapımı, köpüklü.'],
+      su:['Su','Şişe su (33 cl).'] } },
+  en: { cats:{ meze:'Meze (cold starters)', ara:'Hot starters', ana:'Main courses', kokteyl:'Cocktails', sarap:'Wines', raki:'Rakı & Beer', alkolsuz:'Soft drinks' },
+    items:{
+      haydari:['Haydari','Strained yoghurt with dill, garlic and olive oil.'],
+      humus:['Hummus','Chickpeas, tahini, lemon and olive oil.'],
+      muhammara:['Muhammara','Roasted red pepper, walnuts and pomegranate molasses.'],
+      levrekMarin:['Marinated Sea Bass','Thinly sliced sea bass with lemon, rocket and capers.'],
+      kalamar:['Fried Calamari','Crispy calamari rings with tarator sauce.'],
+      sigara:['Cheese Rolls (Sigara Böreği)','Crispy pastry rolls with white cheese and parsley.'],
+      levrek:['Grilled Sea Bass','Fresh sea bass with seasonal salad and roasted vegetables.'],
+      kofte:['Grilled Meatballs (Köfte)','Homemade meatballs with bean salad and roasted pepper.'],
+      risotto:['Mushroom Risotto','Creamy mushroom risotto with parmesan.'],
+      lodosKokteyl:['Lodos','Our signature cocktail: gin, pomegranate, basil and lemon.'],
+      mojito:['Mojito','White rum, mint, lime and soda.'],
+      aperol:['Aperol Spritz','Aperol, sparkling wine and soda.'],
+      beyaz:['White Wine (glass)','From Aegean vineyards, fresh and fruity.'],
+      kirmizi:['Red Wine (glass)','Smooth, with red fruit aromas.'],
+      rose:['Rosé Wine (glass)','Light, with notes of strawberry and rose.'],
+      rakiDuble:['Rakı (double)','8 cl, served with ice and water.'],
+      bira:['Draught Beer (50 cl)','Cold, refreshing lager.'],
+      limonata:['Homemade Lemonade','With fresh lemon and mint.'],
+      ayran:['Ayran (yoghurt drink)','Homemade and frothy.'],
+      su:['Water','Bottled water (33 cl).'] } },
+  de: { cats:{ meze:'Meze (kalte Vorspeisen)', ara:'Warme Vorspeisen', ana:'Hauptgerichte', kokteyl:'Cocktails', sarap:'Weine', raki:'Rakı & Bier', alkolsuz:'Alkoholfrei' },
+    items:{
+      haydari:['Haydari','Abgetropfter Joghurt mit Dill, Knoblauch und Olivenöl.'],
+      humus:['Hummus','Kichererbsen, Tahini, Zitrone und Olivenöl.'],
+      muhammara:['Muhammara','Geröstete Paprika, Walnüsse und Granatapfelsirup.'],
+      levrekMarin:['Marinierter Wolfsbarsch','Dünn geschnittener Wolfsbarsch mit Zitrone, Rucola und Kapern.'],
+      kalamar:['Frittierte Calamari','Knusprige Calamari-Ringe mit Tarator-Sauce.'],
+      sigara:['Käseröllchen (Sigara Böreği)','Knusprige Teigröllchen mit Weißkäse und Petersilie.'],
+      levrek:['Gegrillter Wolfsbarsch','Frischer Wolfsbarsch mit Salat der Saison und geröstetem Gemüse.'],
+      kofte:['Gegrillte Frikadellen (Köfte)','Hausgemachte Köfte mit Bohnensalat und gerösteter Paprika.'],
+      risotto:['Pilzrisotto','Cremiges Pilzrisotto mit Parmesan.'],
+      lodosKokteyl:['Lodos','Unser Signature-Cocktail: Gin, Granatapfel, Basilikum und Zitrone.'],
+      mojito:['Mojito','Weißer Rum, Minze, Limette und Soda.'],
+      aperol:['Aperol Spritz','Aperol, Schaumwein und Soda.'],
+      beyaz:['Weißwein (Glas)','Aus ägäischen Weinbergen, frisch und fruchtig.'],
+      kirmizi:['Rotwein (Glas)','Weich, mit Aromen roter Früchte.'],
+      rose:['Roséwein (Glas)','Leicht, mit Noten von Erdbeere und Rose.'],
+      rakiDuble:['Rakı (doppelt)','8 cl, mit Eis und Wasser serviert.'],
+      bira:['Fassbier (50 cl)','Kaltes, erfrischendes Lager.'],
+      limonata:['Hausgemachte Limonade','Mit frischer Zitrone und Minze.'],
+      ayran:['Ayran (Joghurtgetränk)','Hausgemacht und schaumig.'],
+      su:['Wasser','Flaschenwasser (33 cl).'] } },
+  ru: { cats:{ meze:'Мезе (холодные закуски)', ara:'Горячие закуски', ana:'Основные блюда', kokteyl:'Коктейли', sarap:'Вина', raki:'Ракы и пиво', alkolsuz:'Безалкогольные' },
+    items:{
+      haydari:['Хайдари','Густой йогурт с укропом, чесноком и оливковым маслом.'],
+      humus:['Хумус','Нут, тахини, лимон и оливковое масло.'],
+      muhammara:['Мухаммара','Печёный красный перец, грецкие орехи и гранатовый соус.'],
+      levrekMarin:['Маринованный сибас','Тонко нарезанный сибас с лимоном, рукколой и каперсами.'],
+      kalamar:['Жареные кальмары','Хрустящие кольца кальмара с соусом таратор.'],
+      sigara:['Сырные трубочки (Сигара бёрек)','Хрустящие трубочки с брынзой и петрушкой.'],
+      levrek:['Сибас на гриле','Свежий сибас с сезонным салатом и печёными овощами.'],
+      kofte:['Кёфте на гриле','Домашние котлеты с фасолевым салатом и печёным перцем.'],
+      risotto:['Ризотто с грибами','Сливочное ризотто с грибами и пармезаном.'],
+      lodosKokteyl:['Лодос','Наш фирменный коктейль: джин, гранат, базилик и лимон.'],
+      mojito:['Мохито','Белый ром, мята, лайм и содовая.'],
+      aperol:['Апероль шприц','Апероль, игристое вино и содовая.'],
+      beyaz:['Белое вино (бокал)','С эгейских виноградников, свежее и фруктовое.'],
+      kirmizi:['Красное вино (бокал)','Мягкое, с ароматом красных ягод.'],
+      rose:['Розовое вино (бокал)','Лёгкое, с нотами клубники и розы.'],
+      rakiDuble:['Ракы (двойная)','8 cl, подаётся со льдом и водой.'],
+      bira:['Разливное пиво (50 cl)','Холодный освежающий лагер.'],
+      limonata:['Домашний лимонад','Со свежим лимоном и мятой.'],
+      ayran:['Айран','Домашний, с пенкой.'],
+      su:['Вода','Бутилированная вода (33 cl).'] } }
+};
+/* ===================== İŞLETME AYARLARI SONU ===================== */
+
+var UI = {
+  tr:{ title:'Menü', all:'Tümü', nav:'Menü kategorileri', allergen:'Alerjen', none:'yok', demo:'Demo menü',
+       tags:{ sig:'İmza', veg:'Vejetaryen', alc:'Alkollü' },
+       a:{ gluten:'Gluten', sut:'Süt', yumurta:'Yumurta', balik:'Balık', yumusakca:'Yumuşakça', kuruyemis:'Kuruyemiş', susam:'Susam', sulfit:'Sülfit' },
+       foot:['Kalori değerleri yaklaşıktır, porsiyona göre değişebilir.','Alerjenler hakkında bilgi için personelimize danışabilirsiniz.','Alkollü içecekler 18 yaşından küçüklere satılmaz.','Afiyet olsun!'],
+       review:'Google’da değerlendir', powered:'Bu menü', poweredBy:'ile hazırlandı' },
+  en:{ title:'Menu', all:'All', nav:'Menu categories', allergen:'Allergens', none:'none', demo:'Demo menu',
+       tags:{ sig:'Signature', veg:'Vegetarian', alc:'Alcoholic' },
+       a:{ gluten:'Gluten', sut:'Milk', yumurta:'Egg', balik:'Fish', yumusakca:'Molluscs', kuruyemis:'Nuts', susam:'Sesame', sulfit:'Sulphites' },
+       foot:['Calorie values are approximate and may vary by portion.','Please ask our staff for allergen information.','Alcoholic drinks are not sold to persons under 18.','Enjoy your meal!'],
+       review:'Rate us on Google', powered:'Menu by', poweredBy:'' },
+  de:{ title:'Speisekarte', all:'Alle', nav:'Kategorien', allergen:'Allergene', none:'keine', demo:'Demo-Speisekarte',
+       tags:{ sig:'Signature', veg:'Vegetarisch', alc:'Alkoholisch' },
+       a:{ gluten:'Gluten', sut:'Milch', yumurta:'Ei', balik:'Fisch', yumusakca:'Weichtiere', kuruyemis:'Nüsse', susam:'Sesam', sulfit:'Sulfite' },
+       foot:['Kalorienangaben sind ungefähre Werte und können je nach Portion variieren.','Fragen Sie unser Personal nach Allergeninformationen.','Alkoholische Getränke werden nicht an Personen unter 18 Jahren verkauft.','Guten Appetit!'],
+       review:'Auf Google bewerten', powered:'Speisekarte von', poweredBy:'' },
+  ru:{ title:'Меню', all:'Все', nav:'Категории меню', allergen:'Аллергены', none:'нет', demo:'Демо-меню',
+       tags:{ sig:'Фирменное', veg:'Вегетарианское', alc:'Алкоголь' },
+       a:{ gluten:'Глютен', sut:'Молоко', yumurta:'Яйцо', balik:'Рыба', yumusakca:'Моллюски', kuruyemis:'Орехи', susam:'Кунжут', sulfit:'Сульфиты' },
+       foot:['Калорийность указана приблизительно и может отличаться в зависимости от порции.','Информацию об аллергенах уточняйте у персонала.','Алкогольные напитки не продаются лицам младше 18 лет.','Приятного аппетита!'],
+       review:'Оценить в Google', powered:'Меню от', poweredBy:'' }
+};
+
+var ICON_SVG = {"ekmek": "<path d=\"M6 24c0-7 8-12 18-12s18 5 18 12z\"/><path d=\"M17 16l3 3M24 14.5l3 3M31 16l3 3\"/><path d=\"M6.5 28c2.5-2 4.5 2 7 0s4.5 2 7 0 4.5 2 7 0 4.5 2 7 0 4.5 2 7 0\"/><path d=\"M8 32h32c0 3-3 5-6 5H14c-3 0-6-2-6-5z\"/>", "durum": "<g transform=\"rotate(-32 24 24)\"><rect x=\"3\" y=\"15\" width=\"40\" height=\"18\" rx=\"9\"/><ellipse cx=\"40\" cy=\"24\" rx=\"4.5\" ry=\"9\"/><path d=\"M38.5 20.5l3 3.5-3 3.5\"/><path d=\"M13 15.5c2 5.5 2 11 0 17M22 15.5c2 5.5 2 11 0 17\"/></g>", "tabak": "<ellipse cx=\"24\" cy=\"32\" rx=\"20\" ry=\"7.5\"/><ellipse cx=\"24\" cy=\"31\" rx=\"13\" ry=\"4\"/><path d=\"M13 31c0-8 5-14 11-14s11 6 11 14\"/><path d=\"M17.5 25c4-3 9-3 13 0\"/><path d=\"M15.5 29c5-2.5 12-2.5 17 0\"/><path d=\"M24 17c0-2.5 1.5-4.5 4-5.5\"/>", "ayran": "<path d=\"M14 9h20l-3.2 30H17.2z\"/><path d=\"M14.7 15.5c2.2 1.8 4.4 1.8 6.6 0s4.4-1.8 6.6 0 4.4 1.8 5.4.5\"/><circle cx=\"20\" cy=\"22\" r=\"1\"/><circle cx=\"26\" cy=\"27\" r=\"1\"/><circle cx=\"22\" cy=\"32\" r=\"1\"/>", "salgam": "<path d=\"M15 10h18l-2.6 29H17.6z\"/><path d=\"M16 20h16\"/><path d=\"M28 4l-4 16\"/><path d=\"M19 27h10M20 33h8\"/>", "kutu": "<rect x=\"15\" y=\"8\" width=\"18\" height=\"32\" rx=\"3.5\"/><path d=\"M15 13h18M15 35h18\"/><path d=\"M15 24c3-3 6 3 9 0s6 3 9 0\"/><path d=\"M21 8V6h6v2\"/>", "soda": "<path d=\"M20.5 5h7v6.5l4.5 5V38a3 3 0 0 1-3 3H19a3 3 0 0 1-3-3V16.5l4.5-5z\"/><path d=\"M16 22h16\"/><circle cx=\"21\" cy=\"29\" r=\"1\"/><circle cx=\"26\" cy=\"33\" r=\"1\"/><circle cx=\"23\" cy=\"36\" r=\"0.8\"/>", "su": "<path d=\"M21 5h6v4c4 2 6 5 6 9v20a4 4 0 0 1-4 4H19a4 4 0 0 1-4-4V18c0-4 2-7 6-9z\"/><path d=\"M15 22h18M15 34h18\"/><path d=\"M24 25.5c-1.6 2.2-2.4 3.6-2.4 4.6a2.4 2.4 0 0 0 4.8 0c0-1-.8-2.4-2.4-4.6z\"/>", "tumu": "<rect x=\"8\" y=\"8\" width=\"13\" height=\"13\" rx=\"3\"/><rect x=\"27\" y=\"8\" width=\"13\" height=\"13\" rx=\"3\"/><rect x=\"8\" y=\"27\" width=\"13\" height=\"13\" rx=\"3\"/><rect x=\"27\" y=\"27\" width=\"13\" height=\"13\" rx=\"3\"/>", "et": "<path d=\"M8 26c-1-9 6-16 15-16 6 0 9 2.5 13 2.5 3.5 0 5 3 4 7.5-2 9-10.5 16-19.5 16-7 0-12-4-12.5-10z\"/><circle cx=\"27\" cy=\"21\" r=\"3.6\"/><path d=\"M14 28c3 0 6 2 7.5 5.5M33 27c-2.5 1.5-4 4-4 7\"/>", "tavuk": "<path d=\"M34 7a10 10 0 0 1 5 17.5c-3.5 2.6-7.5 2-10.5 4.5\"/><path d=\"M34 7c-7.5-1-14 5.5-13 13 .3 3 1.8 5.4 4 7\"/><path d=\"M25.5 29.5l-6.5 6.5\"/><circle cx=\"16.8\" cy=\"38.6\" r=\"2.6\"/><circle cx=\"13.6\" cy=\"35.4\" r=\"2.6\"/>", "icecek": "<path d=\"M13 15h22l-3.3 26H16.3z\"/><path d=\"M14 21h20\"/><path d=\"M26 15l4-10h5\"/>", "meze": "<path d=\"M6 24h36c0 9-8 15-18 15S6 33 6 24z\"/><path d=\"M14 24c1-4 5-7 10-7s9 3 10 7\"/><path d=\"M20 19.5c1.5-1 2.5-1 4 0M27 18c1-2 3-3 5-3\"/><path d=\"M18 39h12\"/>", "kokteyl": "<path d=\"M8 10h32L24 27z\"/><path d=\"M24 27v13M16 40h16\"/><path d=\"M14 16h20\"/><circle cx=\"35\" cy=\"9\" r=\"4\"/><path d=\"M29 6l4 4\"/>", "sarap": "<path d=\"M15 6h18v8c0 7-4 12-9 12s-9-5-9-12z\"/><path d=\"M15.5 14h17\"/><path d=\"M24 26v14M17 40h14\"/>", "bira": "<path d=\"M12 12h20v26a3 3 0 0 1-3 3H15a3 3 0 0 1-3-3z\"/><path d=\"M32 18h4a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4h-4\"/><path d=\"M12 12c0-3 3-5 6-5 1.5-2 4-3 6-2 2-1.5 5-1 6 1 2 .5 2 3 2 6\"/><path d=\"M18 20v14M26 20v14\"/>", "raki": "<path d=\"M16 6h16l-2 34H18z\"/><path d=\"M16.8 18h14.4\"/><rect x=\"19\" y=\"24\" width=\"5\" height=\"5\" rx=\"1\"/><rect x=\"24.5\" y=\"30\" width=\"4.5\" height=\"4.5\" rx=\"1\"/>", "balik": "<path d=\"M6 24c6-8 14-11 22-10 5 .5 9 3.5 12 10-3 6.5-7 9.5-12 10-8 1-16-2-22-10z\"/><path d=\"M40 24l6-6v12z\"/><circle cx=\"15\" cy=\"22\" r=\"1.6\"/><path d=\"M24 17c2 4 2 10 0 14\"/>", "spk": "<path d=\"M22 10 12 18H6v12h6l10 8V10z\"/><path d=\"M31 17a10 10 0 0 1 0 14\"/>"};
+function iconSvg(k, size, sw){ return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="' + (sw || 2.2) + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICON_SVG[k] || '') + '</svg>'; }
+function tl(n){ return n.toLocaleString('tr-TR') + ' ₺'; }
+function el(tag, cls, txt){ var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+
+var ALL = []; CATS.forEach(function(c){ c.items.forEach(function(it){ it.cat = c.id; ALL.push(it); }); });
+/* İşletme uygulamasından gelen fiyat ve "Tükendi" değişiklikleri */
+var OV_KEY = 'gm_menu_' + (BIZ.kod || 'menu'), BASE_PRICE = {};
+ALL.forEach(function(it){ BASE_PRICE[it.id] = it.price; });
+var SOLD = { tr:'Tükendi', en:'Sold out', de:'Ausverkauft', ru:'Нет в наличии' };
+function applyOv(){
+  var o = {}; try { o = JSON.parse(localStorage.getItem(OV_KEY) || '{}') || {}; } catch(e) {}
+  var P = o.price || {}, F = o.off || {};
+  ALL.forEach(function(it){
+    it.price = P[it.id] != null ? P[it.id] : BASE_PRICE[it.id]; it.off = !!F[it.id];
+    if (it.off && typeof cart === 'object' && cart && cart[it.id]) delete cart[it.id];
+  });
+}
+applyOv();
+window.addEventListener('storage', function(e){ if (e.key === OV_KEY) { applyOv(); if (typeof refresh === 'function') refresh(); } });
+function byId(id){ for (var i = 0; i < ALL.length; i++) if (ALL[i].id === id) return ALL[i]; }
+function nameOf(id, lg){ return TX[lg].items[id][0]; }
+
+// Dil: adres (?lang=) > müşterinin seçimi > telefon dili > İngilizce
+var lang = 'tr', saved = null;
+try { saved = localStorage.getItem('menuLang'); } catch(e) {}
+var qp = null; try { qp = new URLSearchParams(location.search).get('lang'); } catch(e) {}
+if (qp && TX[qp]) lang = qp;
+else if (saved && TX[saved]) lang = saved;
+else { var nl = (navigator.language || 'tr').slice(0,2).toLowerCase(); lang = TX[nl] ? nl : 'en'; }
+
+var filter = 'all', cart = {}, notes = {};
+
+function render(){
+  var U = UI[lang], X = TX[lang];
+  document.documentElement.lang = lang;
+  document.title = U.title + ' · ' + BIZ.name + ' ' + BIZ.sub[lang];
+  document.getElementById('brandName').textContent = BIZ.name;
+  document.getElementById('brandSub').textContent = BIZ.sub[lang];
+  document.getElementById('brandTag').textContent = BIZ.tag[lang];
+  var db = document.getElementById('demoBadge'); db.hidden = !BIZ.demo; db.textContent = U.demo;
+  document.querySelectorAll('.langs button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.l === lang ? 'true' : 'false'); });
+
+  var nav = document.getElementById('nav'); nav.textContent = ''; nav.setAttribute('aria-label', U.nav);
+  [{ id:'all', icon:'tumu', label:U.all }].concat(CATS.map(function(c){ return { id:c.id, icon:c.icon, label:X.cats[c.id] }; })).forEach(function(c){
+    var b = el('button'); b.type = 'button'; b.setAttribute('aria-pressed', filter === c.id ? 'true' : 'false'); b.dataset.k = 'nav-' + c.id;
+    b.innerHTML = iconSvg(c.icon, 20, 3); b.appendChild(el('span', null, c.label));
+    b.addEventListener('click', function(){ filter = c.id; refresh(); window.scrollTo({ top: document.getElementById('nav').offsetTop - 4, behavior:'smooth' }); });
+    nav.appendChild(b);
+  });
+
+  var aj = function(arr){ return arr.length ? arr.map(function(k){ return U.a[k] || k; }).join(', ') : U.none; };
+  var secs = document.getElementById('sections'); secs.textContent = '';
+  var pad = function(n){ return (n < 10 ? '0' : '') + n; };
+  CATS.forEach(function(c, ci){
+    if (filter !== 'all' && filter !== c.id) return;
+    var sec = el('section'), hd = el('div', 'sec-head'), no = el('div', 'sec-no');
+    no.appendChild(el('span', null, BIZ.name)); no.appendChild(el('span', null, pad(ci + 1) + ' / ' + pad(CATS.length)));
+    hd.appendChild(no); hd.appendChild(el('h2', null, X.cats[c.id]));
+    if (DECK[lang] && DECK[lang][c.id]) hd.appendChild(el('p', 'deck', DECK[lang][c.id]));
+    hd.appendChild(el('div', 'sec-rule')); sec.appendChild(hd);
+    c.items.forEach(function(it, ii){
+      var tx = X.items[it.id], card = el('article', 'ed' + (it.off ? ' off' : '')), main = el('div', 'ed-main');
+      if (it.tags.length) { var tg = el('div', 'ed-tags'); it.tags.forEach(function(t){ tg.appendChild(el('span', 'ed-' + t, U.tags[t])); }); main.appendChild(tg); }
+      var top = el('div', 'ed-top'); top.appendChild(el('h3', null, tx[0])); top.appendChild(el('span', 'lead')); top.appendChild(el('span', 'ed-price', tl(it.price))); main.appendChild(top);
+      if (lang !== 'tr' && TX.tr.items[it.id][0] !== tx[0]) { var tn = el('span', 'trname', TX.tr.items[it.id][0]); tn.lang = 'tr'; main.appendChild(tn); }
+      main.appendChild(el('p', 'ed-desc', tx[1]));
+      main.appendChild(el('span', 'ed-meta', it.kcal + ' kcal · ' + U.allergen + ': ' + aj(it.alj)));
+      card.appendChild(main); card.appendChild(it.off ? el('span', 'soldout', SOLD[lang]) : qtyCtl(it.id)); sec.appendChild(card);
+      var sn = BIZ.sefNotu;
+      if (sn && sn.cat === c.id && sn.after === ii && sn.text[lang]) {
+        var fg = el('figure', 'chef'); fg.appendChild(el('blockquote', null, '“' + sn.text[lang] + '”')); fg.appendChild(el('figcaption', null, sn.by[lang])); sec.appendChild(fg);
+      }
+    });
+    secs.appendChild(sec);
+  });
+
+  var foot = document.getElementById('foot'); foot.textContent = '';
+  U.foot.forEach(function(line, i){ if (i) foot.appendChild(document.createElement('br')); foot.appendChild(document.createTextNode(line)); });
+  var fr = document.getElementById('footRv'); fr.href = BIZ.google; fr.hidden = !BIZ.google; document.getElementById('footRvTxt').textContent = U.review;
+  var pw = document.getElementById('powered'); pw.textContent = U.powered + ' ';
+  var pa = el('a', null, 'getmisafir'); pa.href = '#'; pw.appendChild(pa); if (U.poweredBy) pw.appendChild(document.createTextNode(' ' + U.poweredBy));
+
+  renderTalk(); renderCartBar(); renderExplore();
+  if (typeof renderStories === 'function' && typeof ST !== 'undefined' && ST) { renderStories(); renderNyCard(); }
+}
+
+function refresh(){
+  var f = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.k : null;
+  render(); renderOrderUi();
+  if (!document.getElementById('cartBg').hidden) renderCart();
+  if (f) { var t = document.querySelector('[data-k="' + f + '"]') || document.querySelector('[data-k="add-' + f.split('-').slice(1).join('-') + '"]'); if (t) t.focus(); }
+}
+
+document.querySelectorAll('.langs button').forEach(function(b){
+  b.addEventListener('click', function(){ lang = b.dataset.l; try { localStorage.setItem('menuLang', lang); } catch(e) {} refresh(); });
+});
+
+/* ---------- Sepet ---------- */
+var CART = {
+  tr:{ add:'Ekle', minus:'Azalt', bar:'Sepet', title:'Sepetiniz', notes:'Notlar', total:'Toplam', show:'Garsona göster', clear:'Sepeti temizle', lbl:'Garsona gösterin', close:'Kapat' },
+  en:{ add:'Add', minus:'Remove one', bar:'Your order', title:'Your order', notes:'Notes', total:'Total', show:'Show to the waiter', clear:'Clear order', lbl:'Show this to the waiter', close:'Close' },
+  de:{ add:'Hinzufügen', minus:'Eins weniger', bar:'Bestellung', title:'Ihre Bestellung', notes:'Hinweise', total:'Summe', show:'Dem Kellner zeigen', clear:'Bestellung leeren', lbl:'Zeigen Sie das dem Kellner', close:'Schließen' },
+  ru:{ add:'Добавить', minus:'Убрать одну', bar:'Заказ', title:'Ваш заказ', notes:'Пожелания', total:'Итого', show:'Показать официанту', clear:'Очистить заказ', lbl:'Покажите это официанту', close:'Закрыть' }
+};
+var NOTES = [
+  { id:'acisiz',  tr:'Acısız',   en:'Not spicy',  de:'Nicht scharf',  ru:'Без острого' },
+  { id:'sogansiz',tr:'Soğansız', en:'No onions',  de:'Ohne Zwiebeln', ru:'Без лука' },
+  { id:'buzsuz',  tr:'Buzsuz',   en:'No ice',     de:'Ohne Eis',      ru:'Без льда' },
+  { id:'ekmeksiz',tr:'Ekmeksiz', en:'No bread',   de:'Ohne Brot',     ru:'Без хлеба' }
+];
+function setQty(id, d){ cart[id] = Math.max(0, (cart[id] || 0) + d); if (!cart[id]) delete cart[id]; refresh(); }
+function lines(){ return ALL.filter(function(it){ return cart[it.id]; }).map(function(it){ return { id:it.id, q:cart[it.id], sum:cart[it.id] * it.price }; }); }
+function qtyCtl(id){
+  var C = CART[lang], q = cart[id] || 0, w = el('div');
+  if (!q) {
+    var a = el('button', 'add', '+'); a.type = 'button'; a.setAttribute('aria-label', C.add + ': ' + nameOf(id, lang)); a.dataset.k = 'add-' + id;
+    a.addEventListener('click', function(){ setQty(id, 1); }); w.appendChild(a); return w;
+  }
+  w.className = 'qty';
+  var m = el('button', 'minus', '−'); m.type = 'button'; m.setAttribute('aria-label', C.minus + ': ' + nameOf(id, lang)); m.dataset.k = 'minus-' + id;
+  m.addEventListener('click', function(){ setQty(id, -1); });
+  var n = el('span', null, String(q)); n.setAttribute('aria-live', 'polite');
+  var p = el('button', 'plus', '+'); p.type = 'button'; p.setAttribute('aria-label', C.add + ': ' + nameOf(id, lang)); p.dataset.k = 'add-' + id;
+  p.addEventListener('click', function(){ setQty(id, 1); });
+  w.appendChild(m); w.appendChild(n); w.appendChild(p); return w;
+}
+function renderCartBar(){
+  var C = CART[lang], L = lines(), count = 0, total = 0;
+  L.forEach(function(l){ count += l.q; total += l.sum; });
+  document.getElementById('cartBar').hidden = !count;
+  document.body.classList.toggle('cart-on', !!count);
+  document.querySelector('.wrap').classList.toggle('has-cart', !!count);
+  document.getElementById('cartBarTxt').textContent = C.bar;
+  document.getElementById('cartBadge').textContent = count;
+  document.getElementById('cartBarTotal').textContent = tl(total);
+  if (!count) document.getElementById('cartBg').hidden = true;
+}
+function renderCart(){
+  var C = CART[lang], L = lines(), total = 0;
+  document.getElementById('cartTitle').textContent = C.title;
+  document.getElementById('cartX').setAttribute('aria-label', C.close);
+  document.getElementById('notesLbl').textContent = C.notes;
+  document.getElementById('totLbl').textContent = C.total;
+  document.getElementById('showOrder').textContent = C.show;
+  var so = document.getElementById('sendOrder'); so.hidden = !canOrder(); so.textContent = ORD[lang].send;
+  document.getElementById('showOrder').className = canOrder() ? 'btn-line' : 'btn-main';
+  document.getElementById('clearCart').textContent = C.clear;
+  var box = document.getElementById('cartLines'); box.textContent = '';
+  L.forEach(function(l){
+    total += l.sum;
+    var row = el('div', 'cline'), n = el('div', 'n', nameOf(l.id, lang));
+    if (lang !== 'tr' && nameOf(l.id, 'tr') !== nameOf(l.id, lang)) { var sm = el('small', null, nameOf(l.id, 'tr')); sm.lang = 'tr'; n.appendChild(sm); }
+    row.appendChild(n); row.appendChild(qtyCtl(l.id)); row.appendChild(el('span', 's', tl(l.sum))); box.appendChild(row);
+  });
+  document.getElementById('cartTotal').textContent = tl(total);
+  var ch = document.getElementById('chips'); ch.textContent = '';
+  NOTES.forEach(function(nt){
+    var b = el('button', null, nt[lang]); b.type = 'button'; b.dataset.k = 'note-' + nt.id;
+    b.setAttribute('aria-pressed', notes[nt.id] ? 'true' : 'false');
+    b.addEventListener('click', function(){ notes[nt.id] = !notes[nt.id]; renderCart(); var t = document.querySelector('[data-k="note-' + nt.id + '"]'); if (t) t.focus(); });
+    ch.appendChild(b);
+  });
+}
+function showOrder(){
+  var C = CART[lang], L = lines(), total = 0;
+  var ol = document.getElementById('orderLbl'); ol.textContent = C.lbl; ol.lang = lang;
+  document.getElementById('orderClose').textContent = C.close;
+  var box = document.getElementById('orderLines'); box.textContent = '';
+  L.forEach(function(l){ total += l.sum; var row = el('div', 'oline'); row.appendChild(el('span', null, l.q + ' × ' + nameOf(l.id, 'tr'))); row.appendChild(el('span', null, tl(l.sum))); box.appendChild(row); });
+  var ns = NOTES.filter(function(nt){ return notes[nt.id]; }).map(function(nt){ return nt.tr; });
+  document.getElementById('orderNotes').textContent = ns.length ? 'Not: ' + ns.join(', ') : '';
+  document.getElementById('orderTotal').textContent = tl(total);
+  document.getElementById('orderView').hidden = false;
+  document.getElementById('orderClose').focus();
+}
+document.getElementById('cartBar').addEventListener('click', function(){ renderCart(); document.getElementById('cartBg').hidden = false; document.getElementById('cartX').focus(); });
+document.getElementById('showOrder').addEventListener('click', showOrder);
+document.getElementById('clearCart').addEventListener('click', function(){ cart = {}; notes = {}; refresh(); });
+document.getElementById('orderClose').addEventListener('click', function(){ document.getElementById('orderView').hidden = true; document.getElementById('showOrder').focus(); });
+
+/* ---------- Wi-Fi ---------- */
+var WF = {
+  tr:{ title:'Ücretsiz Wi-Fi', net:'Ağ adı', pass:'Şifre', copy:'Kopyala', copied:'Kopyalandı', close:'Kapat' },
+  en:{ title:'Free Wi-Fi', net:'Network', pass:'Password', copy:'Copy', copied:'Copied', close:'Close' },
+  de:{ title:'Kostenloses WLAN', net:'Netzwerk', pass:'Passwort', copy:'Kopieren', copied:'Kopiert', close:'Schließen' },
+  ru:{ title:'Бесплатный Wi-Fi', net:'Сеть', pass:'Пароль', copy:'Копировать', copied:'Скопировано', close:'Закрыть' }
+};
+function openWifi(){
+  var W = WF[lang];
+  document.getElementById('wifiTitle').textContent = W.title;
+  document.getElementById('wifiX').setAttribute('aria-label', W.close);
+  document.getElementById('wfNetLbl').textContent = W.net;
+  document.getElementById('wfPassLbl').textContent = W.pass;
+  document.getElementById('wfNet').textContent = BIZ.wifi.ag;
+  document.getElementById('wfPass').textContent = BIZ.wifi.sifre;
+  document.getElementById('wfCopy').classList.remove('done');
+  document.getElementById('wfCopyTxt').textContent = W.copy;
+  document.getElementById('wifiBg').hidden = false;
+  document.getElementById('wifiX').focus();
+}
+function copyText(t){
+  if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(t);
+  return new Promise(function(ok, no){
+    try { var ta = document.createElement('textarea'); ta.value = t; ta.setAttribute('readonly',''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select(); var r = document.execCommand('copy'); document.body.removeChild(ta); r ? ok() : no(); } catch(e) { no(e); }
+  });
+}
+document.getElementById('wifiBtn').addEventListener('click', openWifi);
+document.getElementById('wfCopy').addEventListener('click', function(){
+  var b = this;
+  copyText(BIZ.wifi.sifre).then(function(){
+    b.classList.add('done'); document.getElementById('wfCopyTxt').textContent = WF[lang].copied;
+    setTimeout(function(){ b.classList.remove('done'); document.getElementById('wfCopyTxt').textContent = WF[lang].copy; }, 2000);
+  }, function(){});
+});
+
+/* ---------- Konuşma: Garsona söyle + hazır cevaplar ---------- */
+var PHRASES = [
+  { tr:'Su alabilir miyim?',                 en:'Could I have some water?',      de:'Kann ich bitte Wasser bekommen?',  ru:'Можно воды, пожалуйста?' },
+  { tr:'Biraz buz alabilir miyim?',          en:'Could I have some ice?',        de:'Kann ich etwas Eis bekommen?',     ru:'Можно немного льда?' },
+  { tr:'Aynısından bir tane daha, lütfen.',  en:'One more of the same, please.', de:'Noch einmal das Gleiche, bitte.',  ru:'Ещё одну такую же, пожалуйста.' },
+  { tr:'Acısız olsun, lütfen.',              en:'No spicy, please.',             de:'Bitte nicht scharf.',              ru:'Пожалуйста, без острого.' },
+  { tr:'Hesap, lütfen.',                     en:'The bill, please.',             de:'Die Rechnung, bitte.',             ru:'Счёт, пожалуйста.' },
+  { tr:'Hesabı ayrı ayrı ödeyebilir miyiz?', en:'Can we pay separately?',        de:'Können wir getrennt zahlen?',      ru:'Можно оплатить раздельно?' },
+  { ans:'kart',    tr:'Kartla ödeyebilir miyim?', en:'Can I pay by card?',       de:'Kann ich mit Karte zahlen?',       ru:'Можно оплатить картой?' },
+  { ans:'tuvalet', tr:'Tuvalet nerede?',          en:'Where is the toilet?',     de:'Wo ist die Toilette?',             ru:'Где туалет?' },
+  { ans:'wifi',    tr:'Wi-Fi şifresi nedir?',     en:'What is the Wi-Fi password?', de:'Wie lautet das WLAN-Passwort?', ru:'Какой пароль от Wi-Fi?' },
+  { ans:'saat',    tr:'Kaça kadar açıksınız?',    en:'What are your opening hours?', de:'Wie sind Ihre Öffnungszeiten?', ru:'До скольки вы работаете?' },
+  { review:true,   tr:'Çok lezzetliydi, teşekkürler!', en:'It was delicious, thank you!', de:'Es war sehr lecker, danke!', ru:'Было очень вкусно, спасибо!' }
+];
+var TALK = {
+  en:{ btn:'Talk to the waiter', sub:'Tap a phrase. Your phone will show it in Turkish, or send it straight to the waiter.', lbl:'Show this to the waiter', again:'Play again', close:'Close', ans:'Answer', show:'Show to the waiter anyway', invite:'Enjoyed your visit? Would you rate us on Google?' },
+  de:{ btn:'Mit dem Kellner sprechen', sub:'Tippen Sie auf einen Satz. Ihr Handy zeigt ihn auf Türkisch oder sendet ihn direkt an den Kellner.', lbl:'Zeigen Sie das dem Kellner', again:'Nochmal abspielen', close:'Schließen', ans:'Antwort', show:'Trotzdem dem Kellner zeigen', invite:'Hat es Ihnen gefallen? Bewerten Sie uns auf Google!' },
+  ru:{ btn:'Сказать официанту', sub:'Нажмите на фразу. Телефон покажет её по-турецки или отправит прямо официанту.', lbl:'Покажите это официанту', again:'Повторить', close:'Закрыть', ans:'Ответ', show:'Всё равно показать официанту', invite:'Понравилось? Оцените нас в Google!' }
+};
+var canSpeak = false; // Sesli okuma şimdilik kapalı
+function speakTr(text){
+  if (!canSpeak) return;
+  try {
+    window.speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(text); u.lang = 'tr-TR'; u.rate = 0.9;
+    var v = window.speechSynthesis.getVoices().filter(function(x){ return (x.lang || '').toLowerCase().indexOf('tr') === 0; })[0];
+    if (v) u.voice = v;
+    window.speechSynthesis.speak(u);
+  } catch(e) {}
+}
+if (canSpeak) { try { window.speechSynthesis.getVoices(); } catch(e) {} }
+var say = document.getElementById('say'), lastTr = '';
+function showToWaiter(ph){
+  var K = TALK[lang]; lastTr = ph.tr;
+  var l = document.getElementById('sayLbl'); l.textContent = K.lbl; l.lang = lang;
+  var bg = document.getElementById('sayBig'); bg.textContent = ph.tr; bg.lang = 'tr'; bg.style.fontSize = '';
+  document.getElementById('sayOrig').textContent = ph[lang];
+  document.getElementById('sayAgain').hidden = !canSpeak;
+  document.getElementById('sayShow').hidden = true;
+  var rv = document.getElementById('sayReview'); rv.hidden = !(ph.review && BIZ.google);
+  if (ph.review) { document.getElementById('rvBtn').textContent = UI[lang].review; document.getElementById('rvLink').href = BIZ.google; }
+  if (ph.review) document.getElementById('sayOrig').textContent = ph[lang] + ' — ' + K.invite;
+  sayPh = ph; var ss = document.getElementById('saySend'); ss.hidden = !canOrder() || !!ph.review; ss.textContent = ORD[lang].reqSend; document.getElementById('saySent').hidden = true;
+  say.hidden = false; document.getElementById('sayClose').focus(); speakTr(ph.tr);
+}
+function showAnswer(ph){
+  var K = TALK[lang];
+  var l = document.getElementById('sayLbl'); l.textContent = K.ans; l.lang = lang;
+  var bg = document.getElementById('sayBig'); bg.textContent = BIZ.answers[ph.ans][lang]; bg.lang = lang; bg.style.fontSize = 'clamp(24px,6.5vw,36px)';
+  document.getElementById('sayOrig').textContent = ph[lang];
+  document.getElementById('sayAgain').hidden = true;
+  document.getElementById('sayReview').hidden = true;
+  document.getElementById('saySend').hidden = true; document.getElementById('saySent').hidden = true;
+  var sh = document.getElementById('sayShow'); sh.textContent = K.show; sh.hidden = false; sh.onclick = function(){ showToWaiter(ph); };
+  say.hidden = false; document.getElementById('sayClose').focus();
+}
+function renderTalk(){
+  var K = TALK[lang], tb = document.getElementById('talkBtn');
+  tb.hidden = !K; document.querySelector('.wrap').classList.toggle('has-talk', !!K);
+  if (!K) { document.getElementById('talkBg').hidden = true; say.hidden = true; return; }
+  document.getElementById('talkLbl').textContent = K.btn;
+  document.getElementById('talkTitle').textContent = K.btn;
+  document.getElementById('talkSub').textContent = K.sub;
+  document.getElementById('talkX').setAttribute('aria-label', K.close);
+  document.getElementById('sayAgain').textContent = K.again;
+  document.getElementById('sayClose').textContent = K.close;
+  var box = document.getElementById('phrases'); box.textContent = '';
+  PHRASES.forEach(function(ph){
+    var b = el('button'); b.type = 'button';
+    var s = el('span'); s.appendChild(el('span', null, ph[lang])); var sm = el('small', null, ph.tr); sm.lang = 'tr'; s.appendChild(sm); b.appendChild(s);
+    b.addEventListener('click', function(){
+      if (ph.ans === 'wifi') { document.getElementById('talkBg').hidden = true; openWifi(); return; }
+      if (ph.ans && BIZ.answers[ph.ans]) { showAnswer(ph); return; }
+      showToWaiter(ph);
+    });
+    box.appendChild(b);
+  });
+}
+document.getElementById('talkBtn').addEventListener('click', function(){ document.getElementById('talkBg').hidden = false; document.getElementById('talkX').focus(); });
+document.getElementById('sayAgain').addEventListener('click', function(){ speakTr(lastTr); });
+document.getElementById('sayClose').addEventListener('click', function(){ say.hidden = true; try { window.speechSynthesis.cancel(); } catch(e) {} });
+
+/* ---------- Türkçe öğren ---------- */
+var WORDS = [
+  { tr:'Merhaba',       en:['Hello','mehr-hah-BAH'],                de:['Hallo','mer-ha-BA'],                 ru:['Здравствуйте','мерхаба́'] },
+  { tr:'Teşekkürler',   en:['Thank you','teh-shek-kur-LEHR'],       de:['Danke','te-schek-kür-LER'],          ru:['Спасибо','тешеккюрле́р'] },
+  { tr:'Şerefe!',       en:['Cheers!','sheh-reh-FEH'],              de:['Prost!','sche-re-FE'],               ru:['Будем здоровы!','шерефе́'] },
+  { tr:'Çok lezzetli',  en:['Very delicious','chok lez-zet-LEE'],    de:['Sehr lecker','tschok les-set-LI'],   ru:['Очень вкусно','чок леззетли́'] },
+  { tr:'Hesap, lütfen', en:['The bill, please','heh-SAHP, lewt-FEN'], de:['Die Rechnung, bitte','he-SAP, lüt-FEN'], ru:['Счёт, пожалуйста','хеса́п, лютфе́н'] }
+];
+var LEARN = {
+  en:{ lbl:'Learn some Turkish', sub:'Say it like a local', title:'Learn a little Turkish', text:'Read the pronunciation and say it to our staff. They will love it!', close:'Close' },
+  de:{ lbl:'Ein bisschen Türkisch', sub:'Sagen wie die Einheimischen', title:'Ein bisschen Türkisch', text:'Lesen Sie die Aussprache und sagen Sie es unserem Team. Es freut sich!', close:'Schließen' },
+  ru:{ lbl:'Немного турецкого', sub:'Говорите как местные', title:'Немного турецкого', text:'Прочитайте произношение и скажите это нашим сотрудникам. Им будет приятно!', close:'Закрыть' }
+};
+var TAXI = {
+  tr:{ lbl:'Taksi çağır', sub:'Önerilen durak', title:'Taksi mi lazım?', waiter:'Garson taksi çağırsın', sent:'Gönderildi ✓ Garson taksinizi çağıracak.', or:'veya', tag:'Önerilen partner', call:'Durağı ara', help:'', close:'Kapat' },
+  en:{ lbl:'Call a taxi', sub:'Our local partner', title:'Need a taxi?', waiter:'Ask the waiter to call one', sent:'Sent ✓ The waiter will call a taxi for you.', or:'or', tag:'Recommended partner', call:'Call the taxi stand', help:'Read this out on the phone, or show it to the driver:', close:'Close' },
+  de:{ lbl:'Taxi rufen', sub:'Unser Partner vor Ort', title:'Brauchen Sie ein Taxi?', waiter:'Kellner ruft ein Taxi', sent:'Gesendet ✓ Der Kellner ruft ein Taxi für Sie.', or:'oder', tag:'Empfohlener Partner', call:'Taxistand anrufen', help:'Am Telefon vorlesen oder dem Fahrer zeigen:', close:'Schließen' },
+  ru:{ lbl:'Вызвать такси', sub:'Наш местный партнёр', title:'Нужно такси?', waiter:'Попросить официанта', sent:'Отправлено ✓ Официант вызовет вам такси.', or:'или', tag:'Рекомендуемый партнёр', call:'Позвонить в службу такси', help:'Прочитайте по телефону или покажите водителю:', close:'Закрыть' }
+};
+function renderExplore(){
+  var E = LEARN[lang], X = BIZ.taksi ? TAXI[lang] : null;
+  document.getElementById('explore').hidden = !E && !X;
+  document.getElementById('learnBtn').hidden = !E;
+  if (E) { document.getElementById('learnLbl').textContent = E.lbl; document.getElementById('learnSub').textContent = E.sub; }
+  document.getElementById('taxiBtn').hidden = !X;
+  if (X) { document.getElementById('taxiLbl').textContent = X.lbl; document.getElementById('taxiSub').textContent = X.sub; }
+}
+function openTaxi(){
+  var X = TAXI[lang], T = BIZ.taksi; if (!T) return;
+  document.getElementById('taxiTitle').textContent = X.title;
+  document.getElementById('taxiX').setAttribute('aria-label', X.close);
+  var co = typeof canOrder === 'function' && canOrder();
+  document.getElementById('txWaiterBox').hidden = !co;
+  document.getElementById('txWaiter').textContent = X.waiter; document.getElementById('txWaiter').hidden = false;
+  document.getElementById('txSent').hidden = true; document.getElementById('txOr').textContent = X.or;
+  document.getElementById('txTag').textContent = X.tag;
+  document.getElementById('txName').textContent = T.ad + ' · ' + T.telGoster;
+  document.getElementById('txCall').href = 'tel:' + T.tel;
+  document.getElementById('txCallTxt').textContent = X.call;
+  document.getElementById('txHelp').textContent = X.help; document.getElementById('txHelp').hidden = !X.help;
+  document.getElementById('txTr').textContent = 'Merhaba, ' + BIZ.name + ' restorana bir taksi istiyorum.' + (BIZ.adres ? ' Adres: ' + BIZ.adres : '');
+  document.getElementById('txTr').hidden = lang === 'tr';
+  document.getElementById('taxiBg').hidden = false; document.getElementById('taxiX').focus();
+}
+document.getElementById('taxiBtn').addEventListener('click', openTaxi);
+document.getElementById('txWaiter').addEventListener('click', function(){
+  var X = TAXI[lang];
+  var m = { id:newId(), type:'istek', masa:MASA, lang:lang, t:Date.now(), status:'yeni', text:'Taksi çağırır mısınız?', my:X.lbl };
+  Bus.send(m); addMy(m.id); renderPill();
+  this.hidden = true; var ok = document.getElementById('txSent'); ok.textContent = X.sent; ok.hidden = false;
+});
+document.getElementById('learnBtn').addEventListener('click', function(){
+  var E = LEARN[lang]; if (!E) return;
+  document.getElementById('learnTitle').textContent = E.title;
+  document.getElementById('learnText').textContent = E.text;
+  document.getElementById('learnX').setAttribute('aria-label', E.close);
+  var box = document.getElementById('words'); box.textContent = '';
+  WORDS.forEach(function(w){
+    var b = el('div', 'word');
+    var t = el('span'); var a = el('span', 'w-tr', w.tr); a.lang = 'tr';
+    t.appendChild(a); t.appendChild(el('span', 'w-mean', w[lang][0])); t.appendChild(el('span', 'w-pron', w[lang][1]));
+    b.appendChild(t);
+    box.appendChild(b);
+  });
+  document.getElementById('learnBg').hidden = false; document.getElementById('learnX').focus();
+});
+
+/* ---------- Pencereleri kapatma ---------- */
+[['cart','cartBar'],['wifi','wifiBtn'],['learn','learnBtn'],['talk','talkBtn'],['taxi','taxiBtn']].forEach(function(p){
+  var bg = document.getElementById(p[0] + 'Bg');
+  document.getElementById(p[0] + 'X').addEventListener('click', function(){ bg.hidden = true; var o = document.getElementById(p[1]); if (o && !o.hidden) o.focus(); });
+  bg.addEventListener('click', function(e){ if (e.target === bg) bg.hidden = true; });
+});
+document.addEventListener('keydown', function(e){
+  if (e.key !== 'Escape') return;
+  if (!document.getElementById('orderView').hidden) { document.getElementById('orderClose').click(); return; }
+  if (!say.hidden) { document.getElementById('sayClose').click(); return; }
+  ['cart','wifi','learn','talk','taxi'].forEach(function(k){ var bg = document.getElementById(k + 'Bg'); if (!bg.hidden) document.getElementById(k + 'X').click(); });
+});
+
+/* ---------- Açılış tanıtımı ---------- */
+var INTRO = {
+  tr:{ hi:'Hoş geldiniz', skip:'Menüye geç', items:[ ['cart','Menü ve sipariş listesi','Ürünlerdeki + ile ekleyin'], ['wifi','Ücretsiz Wi-Fi','Sol üstte, şifre tek dokunuşla'], ['lang','4 dilde menü','TR · EN · DE · RU, sağ üstte'] ] },
+  en:{ hi:'Welcome', skip:'Go to menu', items:[ ['cart','Menu and order list','Tap + on any dish or drink'], ['wifi','Free Wi-Fi','Top left, copy the password in one tap'], ['talk','Talk to the waiter','In your language, bottom right'], ['help','Quick answers','Toilet, opening hours, card payment'] ] },
+  de:{ hi:'Willkommen', skip:'Zur Speisekarte', items:[ ['cart','Speisekarte und Bestellliste','Tippen Sie bei einem Gericht auf +'], ['wifi','Kostenloses WLAN','Oben links, Passwort mit einem Tipp kopieren'], ['talk','Mit dem Kellner sprechen','In Ihrer Sprache, unten rechts'], ['help','Schnelle Antworten','Toilette, Öffnungszeiten, Kartenzahlung'] ] },
+  ru:{ hi:'Добро пожаловать', skip:'К меню', items:[ ['cart','Меню и список заказа','Нажмите + у любого блюда'], ['wifi','Бесплатный Wi-Fi','Слева вверху, пароль копируется одним касанием'], ['talk','Поговорить с официантом','На вашем языке, справа внизу'], ['help','Быстрые ответы','Туалет, часы работы, оплата картой'] ] }
+};
+var UI_ICONS = {
+  cart:'<path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/>',
+  wifi:'<path d="M2 8.5a15 15 0 0 1 20 0"/><path d="M5 12a10.5 10.5 0 0 1 14 0"/><path d="M8.5 15.5a5.5 5.5 0 0 1 7 0"/><circle cx="12" cy="19" r="1"/>',
+  talk:'<path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/>',
+  help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 0 1 4.8 1c0 1.7-2.3 2-2.3 3.5"/><circle cx="12" cy="17.2" r=".6"/>',
+  lang:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/>'
+};
+function showIntro(){
+  var last = 0; try { last = +localStorage.getItem('menuIntro') || 0; } catch(e) {}
+  if (BIZ.introSaat > 0 && Date.now() - last < BIZ.introSaat * 3600 * 1000) return;
+  try { localStorage.setItem('menuIntro', String(Date.now())); } catch(e) {}
+  var I = INTRO[lang] || INTRO.en;
+  var box = el('div', 'intro'); box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', I.hi); box.lang = lang;
+  var b = el('p', 'brand', BIZ.name); b.style.fontSize = '46px'; box.appendChild(b);
+  box.appendChild(el('p', 'hi', I.hi));
+  var ul = el('ul');
+  I.items.forEach(function(it, i){
+    var li = el('li'); li.style.animationDelay = (0.25 + i * 0.35) + 's';
+    li.innerHTML = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + UI_ICONS[it[0]] + '</svg>';
+    var tx = el('div'); tx.appendChild(el('b', null, it[1])); tx.appendChild(el('small', null, it[2])); li.appendChild(tx); ul.appendChild(li);
+  });
+  box.appendChild(ul);
+  var bar = el('div', 'bar'); bar.appendChild(el('i')); box.appendChild(bar);
+  var skip = el('button', 'skip', I.skip); skip.type = 'button'; box.appendChild(skip);
+  document.body.appendChild(box); skip.focus();
+  var done = false;
+  function close(){ if (done) return; done = true; box.classList.add('out'); setTimeout(function(){ if (box.parentNode) box.parentNode.removeChild(box); }, 360); }
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce) setTimeout(close, 4800);
+  skip.addEventListener('click', close);
+  document.addEventListener('keydown', function k(e){ if (e.key === 'Escape') { close(); document.removeEventListener('keydown', k); } });
+}
+
+/* ---------- Sipariş gönderme ----------
+   Demo: aynı cihazdaki garson paneline (garson.html) iletir.
+   Canlı sürümde yalnızca Bus bölümü Firebase'e bağlanacak; ekranlar aynı kalır. */
+var ORD = {
+  tr:{ rej:'Onaylanmadı', rejT:'Siparişiniz onaylanmadı', rejX:'Garsonunuz bu isteği onaylamadı. Lütfen garsonla konuşun.', send:'Siparişi gönder', table:'Masa', title:'Siparişiniz gönderildi', steps:['Gönderildi','Garson aldı','Servis edildi'], msg:'Siparişiniz garsonun ekranına düştü.', close:'Menüye dön', pill:'Siparişiniz', reqTitle:'İsteğiniz iletildi', reqSteps:['Gönderildi','Garson geliyor'], reqSend:'Garsona gönder', reqSent:'Gönderildi ✓ Garsona bildirim gitti.', reqPill:'İsteğiniz', total:'Toplam', note:'Not' },
+  en:{ rej:'Not accepted', rejT:'Your order was not accepted', rejX:'The waiter did not accept this request. Please speak to the waiter.', send:'Send order', table:'Table', title:'Your order is sent', steps:['Sent','Waiter got it','Served'], msg:'Your order is on the waiter’s screen, in Turkish.', close:'Back to menu', pill:'Your order', reqTitle:'Your request is sent', reqSteps:['Sent','Waiter is coming'], reqSend:'Send to the waiter', reqSent:'Sent ✓ The waiter has been notified.', reqPill:'Your request', total:'Total', note:'Note' },
+  de:{ rej:'Nicht angenommen', rejT:'Ihre Bestellung wurde nicht angenommen', rejX:'Der Kellner hat diese Anfrage nicht angenommen. Bitte sprechen Sie mit dem Kellner.', send:'Bestellung senden', table:'Tisch', title:'Ihre Bestellung ist gesendet', steps:['Gesendet','Kellner hat sie','Serviert'], msg:'Ihre Bestellung ist auf dem Bildschirm des Kellners, auf Türkisch.', close:'Zurück zur Speisekarte', pill:'Ihre Bestellung', reqTitle:'Ihre Bitte ist gesendet', reqSteps:['Gesendet','Kellner kommt'], reqSend:'An den Kellner senden', reqSent:'Gesendet ✓ Der Kellner ist informiert.', reqPill:'Ihre Bitte', total:'Summe', note:'Hinweis' },
+  ru:{ rej:'Не принят', rejT:'Заказ не принят', rejX:'Официант не принял этот запрос. Пожалуйста, обратитесь к официанту.', send:'Отправить заказ', table:'Стол', title:'Заказ отправлен', steps:['Отправлен','Официант принял','Подано'], msg:'Ваш заказ уже на экране официанта, на турецком.', close:'Вернуться в меню', pill:'Ваш заказ', reqTitle:'Просьба отправлена', reqSteps:['Отправлено','Официант идёт'], reqSend:'Отправить официанту', reqSent:'Отправлено ✓ Официант получил уведомление.', reqPill:'Ваша просьба', total:'Итого', note:'Пожелание' }
+};
+var MASA = null; try { MASA = new URLSearchParams(location.search).get('masa'); } catch(e) {}
+if (MASA) MASA = String(MASA).replace(/[^0-9A-Za-z-]/g, '').slice(0, 6);
+if (!MASA && BIZ.demo) MASA = '7';
+function canOrder(){ return !!(BIZ.siparis && MASA); }
+
+var BUS_KEY = 'gm_bus_' + (BIZ.kod || 'menu'), MY_KEY = BUS_KEY + '_my', bc = null;
+try { bc = new BroadcastChannel(BUS_KEY); } catch(e) {}
+var Bus = {
+  all: function(){ try { return JSON.parse(localStorage.getItem(BUS_KEY) || '[]'); } catch(e) { return []; } },
+  save: function(a){ try { localStorage.setItem(BUS_KEY, JSON.stringify(a.slice(-80))); } catch(e) {} try { if (bc) bc.postMessage('x'); } catch(e) {} },
+  send: function(m){ var a = Bus.all(); a.push(m); Bus.save(a); },
+  on: function(cb){ window.addEventListener('storage', function(e){ if (e.key === BUS_KEY) cb(); }); if (bc) bc.onmessage = cb; }
+};
+function myIds(){ try { return JSON.parse(localStorage.getItem(MY_KEY) || '[]'); } catch(e) { return []; } }
+function addMy(id){ var a = myIds(); a.push(id); try { localStorage.setItem(MY_KEY, JSON.stringify(a.slice(-20))); } catch(e) {} }
+function newId(){ return Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+function findMsg(id){ var a = Bus.all(); for (var i = a.length - 1; i >= 0; i--) if (a[i].id === id) return a[i]; return null; }
+function stepOf(m){ if (m.type === 'istek') return m.status === 'alindi' ? 1 : 0; return m.status === 'servis' ? 2 : (m.status === 'alindi' ? 1 : 0); }
+function isDone(m){ return m.status === 'red' || (m.type === 'istek' ? m.status === 'alindi' : m.status === 'servis'); }
+
+var stId = null, sayPh = null;
+function sendOrder(){
+  var L = lines(); if (!L.length || !canOrder()) return;
+  var total = 0; L.forEach(function(l){ total += l.sum; });
+  var ns = NOTES.filter(function(nt){ return notes[nt.id]; });
+  var m = { id:newId(), type:'siparis', masa:MASA, lang:lang, t:Date.now(), status:'yeni', total:total,
+    items: L.map(function(l){ return { tr:nameOf(l.id, 'tr'), my:nameOf(l.id, lang), q:l.q, sum:l.sum }; }),
+    notes: ns.map(function(nt){ return nt.tr; }), notesMy: ns.map(function(nt){ return nt[lang]; }) };
+  Bus.send(m); addMy(m.id);
+  cart = {}; notes = {}; document.getElementById('cartBg').hidden = true; refresh();
+  openStatus(m.id);
+}
+function sendRequest(ph){
+  if (!canOrder()) return;
+  var m = { id:newId(), type:'istek', masa:MASA, lang:lang, t:Date.now(), status:'yeni', text:ph.tr, my:ph[lang] };
+  Bus.send(m); addMy(m.id);
+  document.getElementById('saySend').hidden = true;
+  var ok = document.getElementById('saySent'); ok.textContent = ORD[lang].reqSent; ok.hidden = false;
+  renderPill();
+}
+function openStatus(id){ stId = id; renderStatus(); document.getElementById('statusView').hidden = false; document.getElementById('stClose').focus(); }
+function renderStatus(){
+  var m = stId && findMsg(stId), O = ORD[lang]; if (!m) return;
+  var req = m.type === 'istek', st = stepOf(m), labels = req ? O.reqSteps : O.steps;
+  if (m.status === 'red') {
+    document.getElementById('stLbl').textContent = O.table + ' ' + m.masa;
+    document.getElementById('stH').textContent = O.rejT;
+    document.getElementById('stMsg').textContent = O.rejX; document.getElementById('stMsg').hidden = false;
+    document.getElementById('stClose').textContent = O.close;
+    document.getElementById('stSteps').textContent = ''; document.getElementById('stBody').textContent = '';
+    return;
+  }
+  document.getElementById('stLbl').textContent = O.table + ' ' + m.masa;
+  document.getElementById('stH').textContent = req ? O.reqTitle : O.title;
+  document.getElementById('stMsg').textContent = req ? '' : O.msg;
+  document.getElementById('stMsg').hidden = req;
+  document.getElementById('stClose').textContent = O.close;
+  var sb = document.getElementById('stSteps'); sb.textContent = '';
+  labels.forEach(function(t, i){
+    var d = el('div', 'step' + (i <= st ? ' on' : '') + (i === st && !isDone(m) ? ' now' : ''));
+    d.appendChild(el('i')); d.appendChild(el('span', null, t)); sb.appendChild(d);
+  });
+  var body = document.getElementById('stBody'); body.textContent = '';
+  if (req) { body.appendChild(el('p', 'sreq', m.lang === lang ? m.my : (PHRASES.filter(function(p){ return p.tr === m.text; })[0] || {})[lang] || m.text)); return; }
+  m.items.forEach(function(it){ var r = el('div', 'sl'); r.appendChild(el('span', null, it.q + ' × ' + it.my)); r.appendChild(el('span', null, tl(it.sum))); body.appendChild(r); });
+  if (m.notesMy && m.notesMy.length) body.appendChild(el('p', 'snote', O.note + ': ' + m.notesMy.join(', ')));
+  var tt = el('div', 'sl'); tt.style.borderBottom = '0'; tt.style.fontWeight = '700';
+  tt.appendChild(el('span', null, O.total)); tt.appendChild(el('span', null, tl(m.total))); body.appendChild(tt);
+}
+function renderPill(){
+  var p = document.getElementById('oPill'), O = ORD[lang], ids = myIds(), m = null;
+  for (var i = ids.length - 1; i >= 0 && !m; i--) { var x = findMsg(ids[i]); if (x && Date.now() - x.t < 3 * 3600 * 1000) m = x; }
+  if (!m || !canOrder()) { p.hidden = true; return; }
+  var labels = m.type === 'istek' ? O.reqSteps : O.steps;
+  document.getElementById('oPillTxt').textContent = (m.type === 'istek' ? O.reqPill : O.pill) + ' · ' + (m.status === 'red' ? O.rej : labels[stepOf(m)] + (isDone(m) ? ' ✓' : ''));
+  p.classList.toggle('done', isDone(m) && m.status !== 'red'); p.classList.toggle('rej', m.status === 'red'); p.hidden = false; p.onclick = function(){ openStatus(m.id); };
+}
+function renderOrderUi(){
+  if (typeof ORD === 'undefined' || !ORD) return;
+  var mb = document.getElementById('masaBadge'); mb.hidden = !canOrder(); if (MASA) mb.textContent = ORD[lang].table + ' ' + MASA;
+  renderPill();
+  if (!document.getElementById('statusView').hidden) renderStatus();
+}
+document.getElementById('sendOrder').addEventListener('click', sendOrder);
+document.getElementById('saySend').addEventListener('click', function(){ if (sayPh) sendRequest(sayPh); });
+document.getElementById('stClose').addEventListener('click', function(){ document.getElementById('statusView').hidden = true; });
+document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !document.getElementById('statusView').hidden) document.getElementById('stClose').click(); });
+Bus.on(function(){ renderPill(); if (!document.getElementById('statusView').hidden) renderStatus(); });
+
+/* ---------- Bölüm açıklamaları (dergi görünümü) ---------- */
+var DECK = {
+  tr:{ meze:'Ege’nin soğuk başlangıçları. Ortaya konur, paylaşılır.', ara:'Tavadan ve fırından, sıcak sıcak.', ana:'Izgaranın ve günün balığının sofrası.', kokteyl:'Barmenimizin imzası, Ege’nin renkleri.', sarap:'Ege bağlarından, kadehle.', raki:'Mezenin en eski dostu.', alkolsuz:'Ferah, ev yapımı, alkolsüz.' },
+  en:{ meze:'Cold Aegean starters, made for sharing.', ara:'Straight from the pan, served hot.', ana:'From the grill, and the catch of the day.', kokteyl:'Our bartender’s signatures, in Aegean colours.', sarap:'From Aegean vineyards, by the glass.', raki:'Meze’s oldest friend.', alkolsuz:'Fresh, homemade, alcohol-free.' },
+  de:{ meze:'Kalte ägäische Vorspeisen, zum Teilen gemacht.', ara:'Frisch aus der Pfanne, heiß serviert.', ana:'Vom Grill, und der Fang des Tages.', kokteyl:'Die Signature-Drinks unseres Barkeepers.', sarap:'Aus ägäischen Weinbergen, glasweise.', raki:'Der älteste Freund der Meze.', alkolsuz:'Frisch, hausgemacht, alkoholfrei.' },
+  ru:{ meze:'Холодные эгейские закуски, чтобы делиться.', ara:'Прямо со сковороды, горячими.', ana:'С гриля и улов дня.', kokteyl:'Авторские коктейли нашего бармена.', sarap:'С эгейских виноградников, бокалами.', raki:'Старый друг мезе.', alkolsuz:'Свежие, домашние, без алкоголя.' }
+};
+
+/* ---------- Hikâyeler: en çok tercih edilenler ---------- */
+var ST = {
+  tr:{ h:'Bu hafta en çok sevilenler', add:'+ Sepete ekle', added:'Sepette', close:'Kapat', prev:'Önceki', next:'Sonraki' },
+  en:{ h:'Most loved this week', add:'+ Add to order', added:'In your order', close:'Close', prev:'Previous', next:'Next' },
+  de:{ h:'Diese Woche am beliebtesten', add:'+ Hinzufügen', added:'Im Warenkorb', close:'Schließen', prev:'Zurück', next:'Weiter' },
+  ru:{ h:'Самое популярное на этой неделе', add:'+ Добавить', added:'В заказе', close:'Закрыть', prev:'Назад', next:'Далее' }
+};
+var PAL = [['#2C3615','#B4602F'], ['#4A2512','#C58A2B'], ['#1E2B2C','#566828'], ['#23261C','#A4521F'], ['#3A4519','#7E8C46']];
+var ITEM = {}; ALL.forEach(function(it){ ITEM[it.id] = it; });
+function storyIds(){ return (BIZ.hikaye || []).filter(function(id){ return ITEM[id] && !ITEM[id].off; }); }
+var SEEN_KEY = 'gm_seen_' + (BIZ.kod || 'menu'), stIdx = 0, stTimer = null;
+function seenMap(){ try { return JSON.parse(localStorage.getItem(SEEN_KEY) || '{}'); } catch(e) { return {}; } }
+function renderStories(){
+  var ids = storyIds(), w = document.getElementById('storiesWrap'); w.hidden = !ids.length; if (!ids.length) return;
+  document.getElementById('storiesH').textContent = ST[lang].h;
+  var box = document.getElementById('stories'), seen = seenMap(); box.textContent = '';
+  ids.forEach(function(id, i){
+    var b = el('button', 'st-b'); b.type = 'button';
+    var r = el('span', 'st-ring' + (seen[id] ? ' seen' : '')), inn = el('span', 'st-in'); inn.innerHTML = iconSvg(ITEM[id].icon, 34, 2.4); r.appendChild(inn);
+    b.appendChild(r); b.appendChild(el('span', 'n', nameOf(id, lang)));
+    b.addEventListener('click', function(){ openStory(i); }); box.appendChild(b);
+  });
+}
+function openStory(i){ stIdx = i; document.getElementById('story').hidden = false; renderStory(); document.getElementById('svX').focus(); }
+function closeStory(){ clearTimeout(stTimer); document.getElementById('story').hidden = true; renderStories(); }
+function renderStory(){
+  var ids = storyIds(), id = ids[stIdx], it = ITEM[id], U = UI[lang], S = ST[lang], X = TX[lang], p = PAL[stIdx % PAL.length];
+  var sv = document.getElementById('story'); sv.style.background = p[0];
+  var disc = document.getElementById('svDisc'); disc.style.background = p[1]; disc.innerHTML = iconSvg(it.icon, 150, 1.3);
+  var bars = document.getElementById('svBars'); bars.textContent = '';
+  ids.forEach(function(x, k){ var i = el('i', k < stIdx ? 'done' : (k === stIdx ? 'now' : '')); i.appendChild(el('b')); bars.appendChild(i); });
+  document.getElementById('svCat').textContent = X.cats[it.cat];
+  document.getElementById('svPos').textContent = (stIdx + 1) + ' / ' + ids.length;
+  var tag = document.getElementById('svTag'); tag.hidden = it.tags.indexOf('sig') < 0; tag.textContent = U.tags.sig;
+  document.getElementById('svName').textContent = X.items[id][0];
+  var tr = document.getElementById('svTr'), trn = TX.tr.items[id][0]; tr.hidden = lang === 'tr' || trn === X.items[id][0]; tr.textContent = trn;
+  document.getElementById('svDesc').textContent = X.items[id][1];
+  var aj = it.alj.length ? it.alj.map(function(k){ return U.a[k] || k; }).join(', ') : U.none;
+  document.getElementById('svMeta').textContent = it.kcal + ' kcal · ' + U.allergen + ': ' + aj + (it.tags.indexOf('alc') >= 0 ? ' · 18+' : '');
+  document.getElementById('svPrice').textContent = tl(it.price);
+  var q = cart[id] || 0; document.getElementById('svAdd').textContent = q ? S.added + ' · ' + q + '  (+1)' : S.add;
+  document.getElementById('svX').setAttribute('aria-label', S.close);
+  document.getElementById('svPrev').setAttribute('aria-label', S.prev); document.getElementById('svNext').setAttribute('aria-label', S.next);
+  var seen = seenMap(); seen[id] = 1; try { localStorage.setItem(SEEN_KEY, JSON.stringify(seen)); } catch(e) {}
+  clearTimeout(stTimer);
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce) stTimer = setTimeout(storyNext, 5000);
+}
+function storyNext(){ if (stIdx < storyIds().length - 1) { stIdx++; renderStory(); } else closeStory(); }
+function storyPrev(){ if (stIdx > 0) { stIdx--; } renderStory(); }
+document.getElementById('svNext').addEventListener('click', storyNext);
+document.getElementById('svPrev').addEventListener('click', storyPrev);
+document.getElementById('svX').addEventListener('click', closeStory);
+document.getElementById('svAdd').addEventListener('click', function(){ setQty(storyIds()[stIdx], 1); renderStory(); });
+
+/* ---------- Ne yesem? ---------- */
+var NY = {
+  tr:{ kick:'Kararsız mısınız?', card:'Ne yesem?', cardSub:'3 kısa soru, size özel bir sofra.', q1:'Kaç kişisiniz?', q2:'Bu akşam nasıl bir sofra?', q3:'Son iki soru', alc:'Alkol olsun mu?', veg:'Vejetaryen mi?', yes:'Evet', no:'Hayır', show:'Önerimi göster', people:'kişi',
+       tips:{ hafif:['Hafif, paylaşmalık','Mezeler ve ara sıcaklar'], doyurucu:['Doyurucu bir akşam yemeği','Meze, ara sıcak, ana yemek'], icip:['İçip sohbet','İçecek ve yanına meze'], sasirt:['Şaşırtın beni','Şefin seçtiği sofra'] },
+       resT:'Size özel sofranız', decks:{ hafif:'Ortaya konur, paylaşılır, yavaş yenir.', doyurucu:'Ege usulü, baştan sona bir akşam.', icip:'Kadehler dolu, meze eksik olmasın.', sasirt:'Şefin en sevdikleri, bir arada.' },
+       courses:{ meze:'Başlangıç · ortaya', ara:'Ara sıcak', ana:'Ana yemek', ic:'İçecek' }, change:'Değiştir', total:'Toplam', per:'Kişi başı yaklaşık', addAll:'Hepsini sepete ekle', again:'Baştan başla', close:'Kapat', back:'Geri', alcY:'alkollü', alcN:'alkolsüz', vegL:'vejetaryen' },
+  en:{ kick:'Can’t decide?', card:'What should I eat?', cardSub:'3 quick questions, a table made for you.', q1:'How many of you?', q2:'What kind of table tonight?', q3:'Two last questions', alc:'Include alcohol?', veg:'Vegetarian?', yes:'Yes', no:'No', show:'Show my suggestion', people:'people',
+       tips:{ hafif:['Light, to share','Meze and hot starters'], doyurucu:['A proper dinner','Meze, starter, main course'], icip:['Drinks and chat','Drinks with a few meze'], sasirt:['Surprise me','The chef’s choice'] },
+       resT:'Your table', decks:{ hafif:'Placed in the middle, shared, enjoyed slowly.', doyurucu:'An Aegean evening, start to finish.', icip:'Full glasses, and meze to go with them.', sasirt:'The chef’s favourites, all together.' },
+       courses:{ meze:'To start · to share', ara:'Hot starter', ana:'Main course', ic:'Drinks' }, change:'Change', total:'Total', per:'About per person', addAll:'Add all to order', again:'Start over', close:'Close', back:'Back', alcY:'with alcohol', alcN:'no alcohol', vegL:'vegetarian' },
+  de:{ kick:'Unentschlossen?', card:'Was soll ich essen?', cardSub:'3 kurze Fragen, ein Tisch nur für Sie.', q1:'Wie viele Personen?', q2:'Was für ein Abend soll es sein?', q3:'Noch zwei Fragen', alc:'Mit Alkohol?', veg:'Vegetarisch?', yes:'Ja', no:'Nein', show:'Vorschlag zeigen', people:'Personen',
+       tips:{ hafif:['Leicht, zum Teilen','Meze und warme Vorspeisen'], doyurucu:['Ein richtiges Abendessen','Meze, Vorspeise, Hauptgericht'], icip:['Drinks und Plaudern','Getränke mit etwas Meze'], sasirt:['Überraschen Sie mich','Die Wahl des Küchenchefs'] },
+       resT:'Ihr Tisch', decks:{ hafif:'In die Mitte gestellt, geteilt, langsam genossen.', doyurucu:'Ein ägäischer Abend, von Anfang bis Ende.', icip:'Volle Gläser, und Meze dazu.', sasirt:'Die Lieblinge des Küchenchefs, alle zusammen.' },
+       courses:{ meze:'Zum Start · zum Teilen', ara:'Warme Vorspeise', ana:'Hauptgericht', ic:'Getränke' }, change:'Ändern', total:'Summe', per:'Pro Person etwa', addAll:'Alles bestellen', again:'Neu beginnen', close:'Schließen', back:'Zurück', alcY:'mit Alkohol', alcN:'ohne Alkohol', vegL:'vegetarisch' },
+  ru:{ kick:'Не можете выбрать?', card:'Что заказать?', cardSub:'3 коротких вопроса и стол для вас.', q1:'Сколько вас?', q2:'Какой будет вечер?', q3:'Ещё два вопроса', alc:'С алкоголем?', veg:'Вегетарианское?', yes:'Да', no:'Нет', show:'Показать предложение', people:'чел.',
+       tips:{ hafif:['Лёгкое, на всех','Мезе и горячие закуски'], doyurucu:['Полноценный ужин','Мезе, закуска, горячее'], icip:['Выпить и поболтать','Напитки и немного мезе'], sasirt:['Удивите меня','Выбор шефа'] },
+       resT:'Ваш стол', decks:{ hafif:'В центр стола, на всех, неспешно.', doyurucu:'Эгейский вечер от начала до конца.', icip:'Полные бокалы и мезе к ним.', sasirt:'Любимые блюда шефа вместе.' },
+       courses:{ meze:'Для начала · на всех', ara:'Горячая закуска', ana:'Горячее', ic:'Напитки' }, change:'Заменить', total:'Итого', per:'Примерно на человека', addAll:'Добавить всё в заказ', again:'Начать заново', close:'Закрыть', back:'Назад', alcY:'с алкоголем', alcN:'без алкоголя', vegL:'вегетарианское' }
+};
+var NY_IC = { hafif:'meze', doyurucu:'tabak', icip:'kokteyl', sasirt:'balik' };
+var FOOD = ['meze', 'ara', 'ana'];
+var ny = { step:0, kisi:2, tip:null, alkol:true, veg:false, plan:null };
+function nyFood(cat){
+  var c = CATS.filter(function(x){ return x.id === cat; })[0]; if (!c) return [];
+  var a = c.items.filter(function(i){ return !i.off; });
+  if (ny.veg) a = a.filter(function(i){ return i.tags.indexOf('veg') >= 0; });
+  if (ny.tip === 'sasirt') a.sort(function(x, y){ return (y.tags.indexOf('sig') >= 0) - (x.tags.indexOf('sig') >= 0); });
+  return a;
+}
+function nyDrinks(){
+  var a = ALL.filter(function(i){ return !i.off && FOOD.indexOf(i.cat) < 0 && i.kcal > 0 && ((i.tags.indexOf('alc') >= 0) === ny.alkol); });
+  a.sort(function(x, y){ return (y.tags.indexOf('sig') >= 0) - (x.tags.indexOf('sig') >= 0); });
+  return a;
+}
+function nyBuild(){
+  var n = ny.kisi, P = [];
+  var cnt = { hafif:{ meze:Math.min(4, n + 1), ara:Math.min(2, Math.ceil(n / 2)), ana:0 }, doyurucu:{ meze:Math.min(3, n + 1), ara:1, ana:n }, icip:{ meze:Math.min(3, n), ara:1, ana:0 }, sasirt:{ meze:Math.min(3, n + 1), ara:1, ana:n } }[ny.tip];
+  ['meze', 'ara'].forEach(function(cat){ nyFood(cat).slice(0, cnt[cat]).forEach(function(it){ P.push({ g:cat, id:it.id, q:1 }); }); });
+  var mains = nyFood('ana');
+  if (cnt.ana && mains.length) { var m = {}, order = []; for (var i = 0; i < cnt.ana; i++) { var id = mains[i % mains.length].id; if (!m[id]) { m[id] = 0; order.push(id); } m[id]++; } order.forEach(function(id){ P.push({ g:'ana', id:id, q:m[id] }); }); }
+  var dr = nyDrinks();
+  if (dr.length) { var dn = ny.tip === 'icip' ? n * 2 : n, v = Math.min(dr.length, n), d = {}, o2 = []; for (var k = 0; k < dn; k++) { var di = dr[k % v].id; if (!d[di]) { d[di] = 0; o2.push(di); } d[di]++; } o2.forEach(function(id){ P.push({ g:'ic', id:id, q:d[id] }); }); }
+  ny.plan = P;
+}
+function nyAlt(idx){
+  var line = ny.plan[idx], pool = line.g === 'ic' ? nyDrinks() : nyFood(line.g);
+  var used = ny.plan.map(function(l){ return l.id; }), ids = pool.map(function(i){ return i.id; }), start = ids.indexOf(line.id);
+  for (var k = 1; k <= ids.length; k++) { var c = ids[(start + k) % ids.length]; if (used.indexOf(c) < 0) return c; }
+  return null;
+}
+function nyOpen(){ ny = { step:0, kisi:ny.kisi || 2, tip:null, alkol:true, veg:false, plan:null }; document.getElementById('ny').hidden = false; nyRender(); }
+function nyClose(){ document.getElementById('ny').hidden = true; document.getElementById('nyCard').focus(); }
+function nyBtn(cls, txt, fn){ var b = el('button', cls, txt); b.type = 'button'; b.addEventListener('click', fn); return b; }
+function nyRender(){
+  var T = NY[lang], box = document.getElementById('nyIn'); box.textContent = ''; box.scrollTop = 0;
+  var top = el('div', 'ny-top');
+  var bk = nyBtn('ny-ib', '‹', function(){ if (ny.step === 0) nyClose(); else { ny.step--; nyRender(); } }); bk.setAttribute('aria-label', T.back); top.appendChild(bk);
+  var dots = el('div', 'ny-dots'); for (var i = 0; i < 4; i++) dots.appendChild(el('i', i <= ny.step ? 'on' : '')); top.appendChild(dots);
+  var cx = nyBtn('ny-ib', '×', nyClose); cx.setAttribute('aria-label', T.close); top.appendChild(cx);
+  box.appendChild(top);
+  if (ny.step < 3) {
+    box.appendChild(el('p', 'ny-k', T.card));
+    var q = el('h2', 'ny-q', [T.q1, T.q2, T.q3][ny.step]); q.id = 'nyQ'; box.appendChild(q);
+  }
+  if (ny.step === 0) {
+    var ch = el('div', 'ny-chips');
+    [1, 2, 3, 4, 5, 6].forEach(function(n){ var b = nyBtn('', n === 6 ? '6+' : String(n), function(){ ny.kisi = n; ny.step = 1; nyRender(); }); b.setAttribute('aria-pressed', ny.kisi === n ? 'true' : 'false'); b.setAttribute('aria-label', n + ' ' + T.people); ch.appendChild(b); });
+    box.appendChild(ch);
+  } else if (ny.step === 1) {
+    var op = el('div', 'ny-opts');
+    ['hafif', 'doyurucu', 'icip', 'sasirt'].forEach(function(t){
+      var b = nyBtn('ny-opt', null, function(){ ny.tip = t; ny.step = 2; nyRender(); }); b.setAttribute('aria-pressed', ny.tip === t ? 'true' : 'false');
+      b.innerHTML = iconSvg(NY_IC[t], 30, 2.4); var s = el('span'); s.appendChild(el('b', null, T.tips[t][0])); s.appendChild(el('small', null, T.tips[t][1])); b.appendChild(s); op.appendChild(b);
+    });
+    box.appendChild(op);
+  } else if (ny.step === 2) {
+    [['alc', 'alkol'], ['veg', 'veg']].forEach(function(r){
+      var row = el('div', 'ny-row'); row.appendChild(el('span', null, T[r[0]]));
+      var tg = el('div', 'ny-tg');
+      [[true, T.yes], [false, T.no]].forEach(function(o){ var b = nyBtn('', o[1], function(){ ny[r[1]] = o[0]; nyRender(); }); b.setAttribute('aria-pressed', ny[r[1]] === o[0] ? 'true' : 'false'); tg.appendChild(b); });
+      row.appendChild(tg); box.appendChild(row);
+    });
+    var f = el('div', 'ny-foot'); f.appendChild(nyBtn('btn-main', T.show + ' →', function(){ nyBuild(); ny.step = 3; nyRender(); })); box.appendChild(f);
+  } else {
+    var band = el('div', 'ny-band');
+    band.appendChild(el('p', 'ny-k', ny.kisi + (ny.kisi === 6 ? '+' : '') + ' ' + T.people + ' · ' + T.tips[ny.tip][0] + ' · ' + (ny.alkol ? T.alcY : T.alcN) + (ny.veg ? ' · ' + T.vegL : '')));
+    var h = el('h2', null, T.resT); h.id = 'nyQ'; band.appendChild(h); band.appendChild(el('p', null, T.decks[ny.tip])); box.appendChild(band);
+    var total = 0;
+    ['meze', 'ara', 'ana', 'ic'].forEach(function(g){
+      var L = ny.plan.map(function(l, i){ return { l:l, i:i }; }).filter(function(x){ return x.l.g === g; }); if (!L.length) return;
+      box.appendChild(el('p', 'ny-course', T.courses[g]));
+      L.forEach(function(x){
+        var it = ITEM[x.l.id], sum = it.price * x.l.q; total += sum;
+        var r = el('div', 'ny-line'); r.appendChild(el('span', 'nm', (x.l.q > 1 ? x.l.q + ' × ' : '') + nameOf(x.l.id, lang))); r.appendChild(el('span', 'pr', tl(sum)));
+        if (nyAlt(x.i)) { var c = nyBtn('chg', T.change, function(){ var a = nyAlt(x.i); if (a) { ny.plan[x.i].id = a; nyRender(); } }); c.setAttribute('aria-label', T.change + ': ' + nameOf(x.l.id, lang)); r.appendChild(c); }
+        box.appendChild(r);
+      });
+    });
+    var sm = el('div', 'ny-sum'); sm.appendChild(el('span', null, T.per + ' ' + tl(Math.round(total / ny.kisi)))); sm.appendChild(el('b', null, tl(total))); box.appendChild(sm);
+    var f2 = el('div', 'ny-foot');
+    f2.appendChild(nyBtn('btn-main', T.addAll, function(){ ny.plan.forEach(function(l){ cart[l.id] = (cart[l.id] || 0) + l.q; }); document.getElementById('ny').hidden = true; refresh(); var cb = document.getElementById('cartBar'); if (cb && !cb.hidden) cb.click(); }));
+    f2.appendChild(nyBtn('linkbtn', T.again, function(){ ny.step = 0; ny.plan = null; nyRender(); }));
+    box.appendChild(f2);
+  }
+  var first = box.querySelector('.ny-q, .ny-band h2'); if (first) { first.tabIndex = -1; first.focus(); }
+}
+function renderNyCard(){
+  var T = NY[lang];
+  document.getElementById('nyK').textContent = T.kick; document.getElementById('nyT').textContent = T.card; document.getElementById('nyS').textContent = T.cardSub;
+}
+document.getElementById('nyCard').addEventListener('click', nyOpen);
+document.addEventListener('keydown', function(e){
+  if (e.key !== 'Escape') return;
+  if (!document.getElementById('story').hidden) closeStory();
+  else if (!document.getElementById('ny').hidden) nyClose();
+});
+
+render(); renderOrderUi();
+showIntro();
+</script>
+</body>
+</html>
