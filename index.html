@@ -448,6 +448,8 @@
   </div>
 </div>
 
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
 /* =====================================================================
    İŞLETME AYARLARI — yeni bir işletme için yalnızca bu bölüm değişir
@@ -1065,15 +1067,49 @@ var Bus = {
   all: function(){ try { return JSON.parse(localStorage.getItem(BUS_KEY) || '[]'); } catch(e) { return []; } },
   save: function(a){ try { localStorage.setItem(BUS_KEY, JSON.stringify(a.slice(-80))); } catch(e) {} try { if (bc) bc.postMessage('x'); } catch(e) {} },
   send: function(m){ var a = Bus.all(); a.push(m); Bus.save(a); },
-  on: function(cb){ window.addEventListener('storage', function(e){ if (e.key === BUS_KEY) cb(); }); if (bc) bc.onmessage = cb; }
+  on: function(cb){ Bus._cb = cb; window.addEventListener('storage', function(e){ if (e.key === BUS_KEY) cb(); }); if (bc) bc.onmessage = cb; }
 };
 function myIds(){ try { return JSON.parse(localStorage.getItem(MY_KEY) || '[]'); } catch(e) { return []; } }
 function addMy(id){ var a = myIds(); a.push(id); try { localStorage.setItem(MY_KEY, JSON.stringify(a.slice(-20))); } catch(e) {} }
-function newId(){ return Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+function newId(){ var r = ''; try { var u = new Uint8Array(10); crypto.getRandomValues(u); u.forEach(function(x){ r += (x % 36).toString(36); }); } catch(e) { r = Math.random().toString(36).slice(2, 12); } return Date.now().toString(36) + r; }
 function findMsg(id){ var a = Bus.all(); for (var i = a.length - 1; i >= 0; i--) if (a[i].id === id) return a[i]; return null; }
 function stepOf(m){ if (m.type === 'istek') return m.status === 'alindi' ? 1 : 0; return m.status === 'servis' ? 2 : (m.status === 'alindi' ? 1 : 0); }
 function isDone(m){ return m.status === 'red' || (m.type === 'istek' ? m.status === 'alindi' : m.status === 'servis'); }
 
+
+/* ---------- Canlı bağlantı (Firebase) ----------
+   Sipariş ve istekler Firestore'a yazılır, durumları oradan izlenir.
+   Fiyat ve "tükendi" bilgisi işletme uygulamasından anında gelir.
+   Firebase yüklenemezse menü yine açılır; sadece bu cihazda çalışır. */
+var LIVE = { on:false, db:null };
+(function(){
+  if (!window.firebase || !BIZ.kod) return;
+  try {
+    var app = firebase.apps.length ? firebase.app() : firebase.initializeApp({ apiKey:"AIzaSyDcBVSYMLw4qn2kSUYUlmfpwI8Sb0pDEVs", authDomain:"getmisafir-a5a93.firebaseapp.com", projectId:"getmisafir-a5a93", storageBucket:"getmisafir-a5a93.firebasestorage.app", messagingSenderId:"732552714340", appId:"1:732552714340:web:1a9bf4ea56cd2ed76ee771" });
+    LIVE.db = firebase.firestore(app); LIVE.on = true;
+  } catch(e) { return; }
+  var bizRef = LIVE.db.collection('businesses').doc(BIZ.kod), col = bizRef.collection('orders'), watching = {};
+  function poke(){ try { if (Bus._cb) Bus._cb(); } catch(e) {} }
+  function watch(id){
+    if (watching[id]) return; watching[id] = 1;
+    col.doc(id).onSnapshot(function(d){
+      if (!d.exists) return; var x = d.data(), a = Bus.all(), ch = false;
+      a.forEach(function(m){ if (m.id === id && (m.status !== x.status || m.tAl !== x.tAl)) { m.status = x.status; if (x.tAl) m.tAl = x.tAl; ch = true; } });
+      if (ch) { Bus.save(a); poke(); }
+    }, function(){});
+  }
+  var send0 = Bus.send;
+  Bus.send = function(m){
+    send0(m);
+    var o = {}; ['id','type','kind','masa','lang','t','status','total','items','notes','notesMy','text','my'].forEach(function(k){ if (m[k] !== undefined) o[k] = m[k]; });
+    col.doc(m.id).set(o).then(function(){ watch(m.id); }).catch(function(e){ console.warn('getmisafir: sipariş gönderilemedi', e); });
+  };
+  myIds().forEach(function(id){ var m = findMsg(id); if (m && !isDone(m)) watch(id); });
+  bizRef.collection('public').doc('menu').onSnapshot(function(d){
+    try { localStorage.setItem(OV_KEY, JSON.stringify(d.exists ? d.data() : {})); } catch(e) {}
+    applyOv(); if (typeof refresh === 'function') refresh();
+  }, function(){});
+})();
 var stId = null, sayPh = null;
 function sendOrder(){
   var L = lines(); if (!L.length || !canOrder()) return;
