@@ -1102,7 +1102,9 @@ var LIVE = { on:false, db:null };
   Bus.send = function(m){
     send0(m);
     var o = {}; ['id','type','kind','masa','lang','t','status','total','items','notes','notesMy','text','my'].forEach(function(k){ if (m[k] !== undefined) o[k] = m[k]; });
-    col.doc(m.id).set(o).then(function(){ watch(m.id); }).catch(function(e){ console.warn('getmisafir: sipariş gönderilemedi', e); });
+    col.doc(m.id).set(o).then(function(){ watch(m.id); }).catch(function(e){ console.warn('getmisafir: sipariş gönderilemedi', e);
+      if (e && e.code === 'permission-denied') { var a = Bus.all(); a.forEach(function(x){ if (x.id === m.id) x.status = 'red'; }); Bus.save(a); poke(); }
+    });
   };
   myIds().forEach(function(id){ var m = findMsg(id); if (m && !isDone(m)) watch(id); });
   bizRef.collection('public').doc('menu').onSnapshot(function(d){
